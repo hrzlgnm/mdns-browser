@@ -40,7 +40,7 @@
     "@sveltejs/kit": "3.4.1",
     "@sveltejs/load-config": "0.2.3",
     "@sveltejs/vite-plugin-svelte": "7.3.2",
-    "@tauri-apps/cli": "2.12.6",
+    "@tauri-apps/cli": "2.13.0",
     "@types/node": "26.6.11",
     "eslint": "10.15.0",
     "eslint-config-prettier": "10.1.8",
