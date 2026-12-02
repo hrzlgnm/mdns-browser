@@ -32,7 +32,7 @@ jobs:
           - os: "ubuntu-latest"
             symbol: 🐧
             platform: Linux
-            container_image: ghcr.io/hrzlgnm/mdns-browser-ubuntu-builder:v1@sha256:76b9c2817d8a80277e344a280f8f0877b7b4cd850b267b555e2255e8d923d525
+            container_image: ghcr.io/hrzlgnm/mdns-browser-ubuntu-builder:v1@sha256:78ef23cd5f9bcaa3430c467539559e8e806bf44ec9ebcf0897e1a779b8bb79fc
           - os: "macos-latest"
             args: "--target universal-apple-darwin"
             symbol: 🍏
