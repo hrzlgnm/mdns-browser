@@ -199,7 +199,9 @@ jobs:
     needs:
       - changes
       - actionlint
-    if: needs.changes.outputs.tauri == 'true' || needs.changes.outputs.android == 'true'
+    # zux-style: skip the expensive app builds on PRs; only build on
+    # push to main, schedule, workflow_dispatch, and releases.
+    if: github.event_name != 'pull_request' && (needs.changes.outputs.tauri == 'true' || needs.changes.outputs.android == 'true')
     permissions:
       contents: write # needed to upload build artifacts
     uses: ./.github/workflows/android-reusable.yml
@@ -212,7 +214,9 @@ jobs:
     needs:
       - changes
       - actionlint
-    if: needs.changes.outputs.tauri == 'true' || needs.changes.outputs.desktop == 'true'
+    # zux-style: skip the expensive app builds on PRs; only build on
+    # push to main, schedule, workflow_dispatch, and releases.
+    if: github.event_name != 'pull_request' && (needs.changes.outputs.tauri == 'true' || needs.changes.outputs.desktop == 'true')
     permissions:
       contents: write # needed to upload build artifacts
     uses: ./.github/workflows/desktop-reusable.yml
