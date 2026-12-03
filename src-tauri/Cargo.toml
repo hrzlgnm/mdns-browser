@@ -31,6 +31,8 @@ tauri-plugin-log = { version = "2.4", features = ["colored"] }
 tauri-plugin-mdns = "0.5"
 tauri-plugin-opener = "2.2"
 tauri-plugin-store = "2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
 tokio = { version = "1.45", features = ["time"] }
 webkit2gtk-nvidia-quirk = "2"
 
@@ -51,3 +53,6 @@ panic = "abort"
 debug = true
 split-debuginfo = "packed"
 strip = true
+
+[lints.cargo]
+unused_dependencies = "deny"
