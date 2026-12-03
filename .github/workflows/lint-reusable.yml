@@ -99,18 +99,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: "ubuntu-latest"
-            symbol: 🐧
-            platform: Linux
-            container_image: ghcr.io/hrzlgnm/mdns-browser-ubuntu-builder:v1@sha256:1f00806227768acf8ff9666c7f0f51e351ed6047a657903bc127c46511d758f6
-          - os: "macos-latest"
-            symbol: 🍏
-          - os: "windows-latest"
-            symbol: 🪟
-    runs-on: ${{matrix.os}}
-    name: ${{matrix.symbol}}📎
-    container: ${{ contains(matrix.os, 'ubuntu') && matrix.container_image || null }}
+          - symbol: "🐧"
+            targets: ""
+          # Type-check macOS cfg code on Linux: nothing links, so no
+          # Apple SDK is needed.
+          - symbol: "🍏"
+            targets: "aarch64-apple-darwin,x86_64-apple-darwin"
+          # Type-check Windows cfg code on Linux: nothing links, so no
+          # MSVC toolchain is needed.
+          - symbol: "🪟"
+            targets: "x86_64-pc-windows-msvc"
+    runs-on: ubuntu-latest
+    name: ${{ matrix.symbol }}📎
+    container: ghcr.io/hrzlgnm/mdns-browser-ubuntu-builder:v1@sha256:1f00806227768acf8ff9666c7f0f51e351ed6047a657903bc127c46511d758f6
     steps:
+      - name: 🔧 Configure Git safe directory
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - name: 🔄 Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -121,11 +127,19 @@ jobs:
         uses: ./.github/actions/setup-rust-cache
         with:
           components: clippy
-          targets: ${{ matrix.os == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+          targets: ${{ matrix.targets }}
 
       # Clippy emits metadata only, which sccache cannot cache.
       - name: 📎 Run clippy and fail if any warnings
         shell: bash
+        env:
+          TARGETS: ${{ matrix.targets }}
         working-directory: src-tauri
         run: |
-          cargo clippy --tests -- -D warnings
+          target_args=()
+          IFS=',' read -ra targets <<<"$TARGETS"
+          for t in "${targets[@]}"; do
+            [[ -z "$t" ]] && continue
+            target_args+=(--target "$t")
+          done
+          cargo clippy --tests "${target_args[@]}" -- -D warnings
