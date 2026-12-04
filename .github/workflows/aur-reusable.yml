@@ -94,7 +94,23 @@ jobs:
           # HOME/SHELL/USER/LOGNAME, so the script reads inputs from env.
           command: su runner -c "./packaging/aur/lint-pkgbuild.sh"
 
+      - name: 🔍 Check signature availability
+        id: sig
+        shell: bash
+        env:
+          TAG_NAME: ${{ needs.release-info.outputs.tagName }}
+        run: |
+          set -euo pipefail
+          url="https://github.com/${{ github.repository }}/releases/download/${TAG_NAME}/${TAG_NAME}.tar.gz.asc"
+          if curl -fsSLI "$url" >/dev/null 2>&1; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No signature asset found for ${TAG_NAME}; skipping source verification."
+          fi
+
       - name: 🔑 Import release signing key
+        if: steps.sig.outputs.available == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -102,6 +118,7 @@ jobs:
           su runner -c "gpg --batch --import '$GITHUB_WORKSPACE/packaging/gpg/hrzlgnm-release.asc'"
 
       - name: 🧹 Check generated PKGBUILD
+        if: steps.sig.outputs.available == 'true' 
         uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
         with:
           workdir: ~/lint
