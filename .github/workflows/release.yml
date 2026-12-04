@@ -156,13 +156,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/assets && cd /tmp/assets
-          # Sign only what AUR consumes: the source archive plus the assets
-          # the -bin PKGBUILD downloads. Everything else carries checksums
+          # Sign only what AUR consumes beyond the source archive (which
+          # source_checksums signs where it hashes it): the assets the
+          # -bin PKGBUILD downloads. Everything else carries checksums
           # and build attestations instead.
           gh release download "$TAG_NAME" --repo "$GITHUB_REPOSITORY" \
             --pattern 'mdns-browser_*_amd64.deb' \
             --pattern 'mdns-browser_linux_x64'
-          curl -f -sL --retry 5 -O "https://github.com/${GITHUB_REPOSITORY}/archive/refs/tags/${TAG_NAME}.tar.gz"
           for f in *; do
             [[ -f "$f" ]] || continue
             if [[ -n "${GPG_PASSPHRASE:-}" ]]; then
