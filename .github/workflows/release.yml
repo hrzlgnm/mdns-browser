@@ -134,7 +134,7 @@ jobs:
       tagName: ${{ needs.release-please.outputs.tag_name }}
 
   sign_artifacts:
-    needs: [release-please, build_desktop, build_android]
+    needs: [release-please, build_desktop]
     if: needs.release-please.outputs.release_created == 'true'
     name: "✍️ Sign Release Artifacts"
     runs-on: ubuntu-latest
@@ -159,7 +159,8 @@ jobs:
           gh release download "$TAG_NAME" --repo "$GITHUB_REPOSITORY"
           for f in *; do
             [[ -f "$f" ]] || continue
-            case "$f" in *.asc|*.sha256) continue ;; esac
+            # APKs carry their own signature and attestation; no GPG sidecar.
+            case "$f" in *.asc|*.sha256|*.apk) continue ;; esac
             if [[ -n "${GPG_PASSPHRASE:-}" ]]; then
               gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" \
                 --armor --detach-sign "$f"
