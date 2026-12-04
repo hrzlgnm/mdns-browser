@@ -156,27 +156,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/assets && cd /tmp/assets
-          gh release download "$TAG_NAME" --repo "$GITHUB_REPOSITORY"
+          # Sign only what AUR consumes: the source archive plus the assets
+          # the -bin PKGBUILD downloads. Everything else carries checksums
+          # and build attestations instead.
+          gh release download "$TAG_NAME" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'mdns-browser_*_amd64.deb' \
+            --pattern 'mdns-browser_linux_x64'
+          curl -f -sL --retry 5 -O "https://github.com/${GITHUB_REPOSITORY}/archive/refs/tags/${TAG_NAME}.tar.gz"
           for f in *; do
             [[ -f "$f" ]] || continue
-            # APKs carry their own signature and attestation; no GPG sidecar.
-            case "$f" in *.asc|*.sha256|*.apk) continue ;; esac
-            if [[ -n "${GPG_PASSPHRASE:-}" ]]; then
-              gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" \
-                --armor --detach-sign "$f"
-            else
-              gpg --batch --yes --pinentry-mode loopback \
-                --armor --detach-sign "$f"
-            fi
-          done
-          gh release upload "$TAG_NAME" ./*.asc --clobber --repo "$GITHUB_REPOSITORY"
-
-          # Sign GitHub-generated source archives (not release assets).
-          mkdir -p /tmp/src && cd /tmp/src
-          curl -f -sL --retry 5 -O "https://github.com/${GITHUB_REPOSITORY}/archive/refs/tags/${TAG_NAME}.tar.gz"
-          curl -f -sL --retry 5 -O "https://github.com/${GITHUB_REPOSITORY}/archive/refs/tags/${TAG_NAME}.zip"
-          for f in *.tar.gz *.zip; do
-            [ -f "$f" ] || continue
             if [[ -n "${GPG_PASSPHRASE:-}" ]]; then
               gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" \
                 --armor --detach-sign "$f"
