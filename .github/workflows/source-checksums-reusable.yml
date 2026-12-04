@@ -71,11 +71,38 @@ jobs:
                 "$ALGORITHM"sum "$file" > "$file.$ALGORITHM"
               fi
             done
+      - name: 🔑 Import signing key
+        uses: hrzlgnm/actions/.github/actions/gpg-setup@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+        with:
+          key: ${{ secrets.AUR_GPG_SIGNING_KEY }}
+          passphrase: ${{ secrets.AUR_GPG_PASSPHRASE }}
+
+      - name: ✍️ Sign the source archive AUR consumes
+        uses: hrzlgnm/actions/.github/actions/retry@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+        env:
+          GPG_PASSPHRASE: ${{ secrets.AUR_GPG_PASSPHRASE }}
+          TAG: ${{ needs.tag.outputs.tag }}
+        with:
+          command: |
+            set -o errexit
+            cd downloads
+            # Signs the exact bytes hashed above: one download, one
+            # source of truth, no race with a second fetch.
+            if [[ -n "${GPG_PASSPHRASE:-}" ]]; then
+              gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" \
+                --armor --detach-sign "$TAG.tar.gz"
+            else
+              gpg --batch --yes --pinentry-mode loopback \
+                --armor --detach-sign "$TAG.tar.gz"
+            fi
+
       - name: 📤
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ matrix.algorithm }}-source-checksums
-          path: "downloads/*.${{ matrix.algorithm }}"
+          path: |
+            downloads/*.${{ matrix.algorithm }}
+            downloads/*.asc
 
   publish:
     name: 📰🔢☑️
@@ -102,7 +129,7 @@ jobs:
           CHECKSUMS=()
           while IFS= read -r -d '' file; do
             CHECKSUMS+=("$file")
-          done < <(find . -type f -name '*.sha*' -not -path './.git/*' -print0)
+          done < <(find . -type f \( -name '*.sha*' -o -name '*.asc' \) -not -path './.git/*' -print0)
           if [ "${#CHECKSUMS[@]}" -eq 0 ]; then
             echo "No checksum files to upload"
             exit 1

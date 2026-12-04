@@ -27,8 +27,10 @@ depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon
 conflicts=('mdns-browser-bin')
 makedepends=('cargo' 'cargo-auditable' 'git' 'file' 'appmenu-gtk-module' 'librsvg' 'base-devel' 'curl' 'rust' 'nodejs' 'pnpm')
 options=('!strip' '!emptydirs')
-source=("$tag.tar.gz::https://github.com/hrzlgnm/\$pkgname/archive/refs/tags/$tag.tar.gz")
-sha256sums=('$sha256sum')
+source=("$tag.tar.gz::https://github.com/hrzlgnm/\$pkgname/archive/refs/tags/$tag.tar.gz"
+        "$tag.tar.gz.asc::https://github.com/hrzlgnm/\$pkgname/releases/download/$tag/$tag.tar.gz.asc")
+sha256sums=('$sha256sum' 'SKIP')
+validpgpkeys=('030E86C19549819CB9BA36B8A97DB931AA7EFF13')
 _builddir="\$pkgname-$version"
 prepare() {
     cd "\$srcdir/\$_builddir" || exit 1
