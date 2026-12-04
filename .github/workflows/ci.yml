@@ -277,6 +277,83 @@ jobs:
           fi
           echo "Cargo.lock is fully maximized"
 
+  gpg-sign-smoke:
+    name: "✍️ GPG signing smoke test"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # checkout only; the smoke test signs and verifies dummy files
+    steps:
+      - name: 🔄 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: "🔍 Check signing key availability"
+        id: key
+        shell: bash
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.AUR_GPG_SIGNING_KEY }}
+        run: |
+          if [[ -n "${GPG_PRIVATE_KEY:-}" ]]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::AUR_GPG_SIGNING_KEY is not available (fork PR or missing secret); skipping signing smoke test"
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "🔑 Import signing key"
+        if: steps.key.outputs.available == 'true'
+        uses: hrzlgnm/actions/.github/actions/gpg-setup@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+        with:
+          key: ${{ secrets.AUR_GPG_SIGNING_KEY }}
+          passphrase: ${{ secrets.AUR_GPG_PASSPHRASE }}
+
+      - name: "✍️ Sign dummy release assets"
+        if: steps.key.outputs.available == 'true'
+        shell: bash
+        env:
+          GPG_PASSPHRASE: ${{ secrets.AUR_GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          # The secret must be the key the repo publishes.
+          expected="$(tr -d '[:space:]' < "$GITHUB_WORKSPACE/packaging/gpg/fingerprint.txt")"
+          actual="$(gpg --batch --with-colons --list-secret-keys \
+            | awk -F: '/^fpr:/ {print $10; exit}')"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error::Signing key $actual does not match published fingerprint $expected"
+            exit 1
+          fi
+
+          mkdir -p /tmp/assets && cd /tmp/assets
+          echo "dummy binary" > dummy-linux-x64
+          mkdir -p dummy && tar czf v9.9.9.tar.gz dummy
+          git -C "$GITHUB_WORKSPACE" archive --format=zip -o /tmp/assets/v9.9.9.zip HEAD
+
+          for f in dummy-linux-x64 v9.9.9.tar.gz v9.9.9.zip; do
+            if [[ -n "${GPG_PASSPHRASE:-}" ]]; then
+              gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" \
+                --armor --detach-sign "$f"
+            else
+              gpg --batch --yes --pinentry-mode loopback \
+                --armor --detach-sign "$f"
+            fi
+          done
+
+      - name: "✅ Verify signatures with the published public key"
+        if: steps.key.outputs.available == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          GNUPGHOME="$(mktemp -d)"
+          export GNUPGHOME
+          chmod 700 "$GNUPGHOME"
+          gpg --batch --import "$GITHUB_WORKSPACE/packaging/gpg/hrzlgnm-release.asc"
+          cd /tmp/assets
+          for f in *.asc; do
+            gpg --batch --verify "$f" "${f%.asc}"
+            echo "verified $f"
+          done
+
   all-required-green: # This job does nothing and is only used for the branch protection
     name: CI Status
     runs-on: ubuntu-slim
@@ -294,6 +371,7 @@ jobs:
       - cache-tools
       - lockfile-fresh
       - spdx
+      - gpg-sign-smoke
     if: always()
     steps:
       - name: Check whether the needed jobs succeeded or failed
