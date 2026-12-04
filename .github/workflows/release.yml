@@ -141,22 +141,20 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: 🔑 Import signing key
+        uses: hrzlgnm/actions/.github/actions/gpg-setup@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+        with:
+          key: ${{ secrets.AUR_GPG_SIGNING_KEY }}
+          passphrase: ${{ secrets.AUR_GPG_PASSPHRASE }}
+
       - name: ✍️ Download, sign and upload
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
-          GPG_PRIVATE_KEY: ${{ secrets.AUR_GPG_SIGNING_KEY }}
           GPG_PASSPHRASE: ${{ secrets.AUR_GPG_PASSPHRASE }}
         run: |
           set -euo pipefail
-          if [[ -z "${GPG_PRIVATE_KEY:-}" ]]; then
-            echo "::error::AUR_GPG_SIGNING_KEY secret is not set"
-            exit 1
-          fi
-          export GNUPGHOME="$(mktemp -d)"
-          chmod 700 "$GNUPGHOME"
-          printf '%s\\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
           mkdir -p /tmp/assets && cd /tmp/assets
           gh release download "$TAG_NAME" --repo "$GITHUB_REPOSITORY"
           for f in *; do
