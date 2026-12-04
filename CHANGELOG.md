@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.0](https://github.com/hrzlgnm/mdns-browser/compare/v2.10.1...v2.11.0) (2026-12-04)
+
+
+### Features
+
+* sign AUR packages and release artifacts with project GPG key ([#3138](https://github.com/hrzlgnm/mdns-browser/issues/3138)) ([aa0f46f](https://github.com/hrzlgnm/mdns-browser/commit/aa0f46f53e13cc49d487a0af9833a9a53df65f07))
+
+
+### Dependencies
+
+* lock file maintenance ([#3142](https://github.com/hrzlgnm/mdns-browser/issues/3142)) ([0dd33e7](https://github.com/hrzlgnm/mdns-browser/commit/0dd33e7b13a61bda69080c98ba1da905c14fe241))
+* update dependency globals to v17.15.0 ([#3139](https://github.com/hrzlgnm/mdns-browser/issues/3139)) ([97fac15](https://github.com/hrzlgnm/mdns-browser/commit/97fac15b90295e912eb6d26e8122855b89fdb8f2))
+* update hrzlgnm/actions action to v2.16.0 ([#3140](https://github.com/hrzlgnm/mdns-browser/issues/3140)) ([33df9f2](https://github.com/hrzlgnm/mdns-browser/commit/33df9f2764a1b4c06668c6c78276019d163b3bf0))
+
+
+### Miscellaneous Chores
+
+* gate linux-only deps and deny unused_dependencies ([#3135](https://github.com/hrzlgnm/mdns-browser/issues/3135)) ([447b5f9](https://github.com/hrzlgnm/mdns-browser/commit/447b5f984ddc2c4851f03ce86a60390ae61d3ab3))
+
 ## [2.10.1](https://github.com/hrzlgnm/mdns-browser/compare/v2.10.0...v2.10.1) (2026-12-03)
 
 
