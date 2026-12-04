@@ -94,40 +94,7 @@ jobs:
           # HOME/SHELL/USER/LOGNAME, so the script reads inputs from env.
           command: su runner -c "./packaging/aur/lint-pkgbuild.sh"
 
-      - name: 🔍 Check signature availability
-        id: sig
-        shell: bash
-        env:
-          TAG_NAME: ${{ needs.release-info.outputs.tagName }}
-          REPOSITORY: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          url="https://github.com/${REPOSITORY}/releases/download/${TAG_NAME}/${TAG_NAME}.tar.gz.asc"
-          # Only a confirmed 404 means the release is unsigned; any failed
-          # request fails the job instead of skipping verification.
-          curl_ok=true
-          status=$(curl -sSIL -o /dev/null -w '%{http_code}' \
-            --retry 5 --retry-delay 5 --retry-all-errors "$url") || curl_ok=false
-          if [[ "$curl_ok" != true ]]; then
-            echo "::error::Request for ${TAG_NAME} failed (HTTP ${status:-none})."
-            exit 1
-          fi
-          case "$status" in
-            200)
-              echo "available=true" >> "$GITHUB_OUTPUT"
-              ;;
-            404)
-              echo "available=false" >> "$GITHUB_OUTPUT"
-              echo "::notice::No signature asset found for ${TAG_NAME}; skipping source verification."
-              ;;
-            *)
-              echo "::error::Could not determine signature availability for ${TAG_NAME} (HTTP ${status:-none})."
-              exit 1
-              ;;
-          esac
-
       - name: 🔑 Import release signing key
-        if: steps.sig.outputs.available == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -135,13 +102,12 @@ jobs:
           su runner -c "gpg --batch --import '$GITHUB_WORKSPACE/packaging/gpg/hrzlgnm-release.asc'"
 
       - name: 🧹 Check generated PKGBUILD
-        if: steps.sig.outputs.available == 'true'
         uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
         with:
           workdir: ~/lint
       - name: 🛠️ Setup AUR packaging
         id: setup
-        if: (github.event.release.tag_name || inputs.tag_name) && steps.sig.outputs.available == 'true'
+        if: github.event.release.tag_name || inputs.tag_name
         uses: hrzlgnm/actions/.github/actions/aur-setup@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
         with:
           package-name: ${{ matrix.package.name }}
@@ -149,7 +115,7 @@ jobs:
           deploy-key: ${{ secrets.AUR_DEPLOY_KEY }}
 
       - name: 🌀 Generate PKGBUILD update and publish
-        if: (github.event.release.tag_name || inputs.tag_name) && steps.setup.outputs.needs_update != 'false' && steps.sig.outputs.available == 'true'
+        if: (github.event.release.tag_name || inputs.tag_name) && steps.setup.outputs.needs_update != 'false'
         uses: hrzlgnm/actions/.github/actions/retry@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
         env:
           SHA256_EXE: ${{ steps.sha256sums.outputs.sha256_exe }}
