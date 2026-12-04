@@ -39,6 +39,7 @@ if [[ -z "$(git status --porcelain -- PKGBUILD .SRCINFO)" ]]; then
         exit 0
     fi
 else
+    makepkg --verifysource
     makepkg --printsrcinfo >.SRCINFO
     makepkg
     makepkg --install --noconfirm

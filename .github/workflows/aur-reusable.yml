@@ -94,6 +94,13 @@ jobs:
           # HOME/SHELL/USER/LOGNAME, so the script reads inputs from env.
           command: su runner -c "./packaging/aur/lint-pkgbuild.sh"
 
+      - name: 🔑 Import release signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          install -d -o runner -g runner -m 700 /home/runner/.gnupg
+          su runner -c "gpg --batch --import '$GITHUB_WORKSPACE/packaging/gpg/hrzlgnm-release.asc'"
+
       - name: 🧹 Check generated PKGBUILD
         uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
         with:
