@@ -103,23 +103,22 @@ jobs:
         run: |
           set -euo pipefail
           url="https://github.com/${REPOSITORY}/releases/download/${TAG_NAME}/${TAG_NAME}.tar.gz.asc"
-          # Only a confirmed 404 means the release is unsigned; transient
-          # request failures fail the job instead of skipping verification.
+          # Only a confirmed 404 means the release is unsigned; any failed
+          # request fails the job instead of skipping verification.
           curl_ok=true
           status=$(curl -sSIL -o /dev/null -w '%{http_code}' \
             --retry 5 --retry-delay 5 --retry-all-errors "$url") || curl_ok=false
+          if [[ "$curl_ok" != true ]]; then
+            echo "::error::Request for ${TAG_NAME} failed (HTTP ${status:-none})."
+            exit 1
+          fi
           case "$status" in
             200)
               echo "available=true" >> "$GITHUB_OUTPUT"
               ;;
             404)
-              if [[ "$curl_ok" == true ]]; then
-                echo "available=false" >> "$GITHUB_OUTPUT"
-                echo "::notice::No signature asset found for ${TAG_NAME}; skipping source verification."
-              else
-                echo "::error::Request for ${TAG_NAME} failed mid-transfer (HTTP ${status})."
-                exit 1
-              fi
+              echo "available=false" >> "$GITHUB_OUTPUT"
+              echo "::notice::No signature asset found for ${TAG_NAME}; skipping source verification."
               ;;
             *)
               echo "::error::Could not determine signature availability for ${TAG_NAME} (HTTP ${status:-none})."
