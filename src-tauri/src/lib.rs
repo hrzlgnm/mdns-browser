@@ -225,9 +225,17 @@ fn create_main_window(app: &AppHandle) -> Result<tauri::WebviewWindow, tauri::Er
     })
 }
 
+/// The log line's UTC stamp, pinned by test: log files are externally
+/// visible, so the template must not drift silently.
+#[cfg(desktop)]
+fn utc_log_stamp(ts: jiff::Timestamp) -> String {
+    ts.to_zoned_datetime(jiff::tz::TimeZone::UTC)
+        .strftime("%Y-%m-%dT%H:%M:%S%.6fZ")
+        .to_string()
+}
+
 #[cfg(desktop)]
 pub fn run() {
-    use chrono::Utc;
     use tauri_plugin_log::{Target, TargetKind};
     let args = Args::parse();
 
@@ -256,11 +264,10 @@ pub fn run() {
                 .targets(log_targets)
                 .level(args.log_level)
                 .format(move |out, message, record| {
-                    let now = Utc::now();
                     let level = format!("{:<5}", colors.color(record.level()));
                     out.finish(format_args!(
                         "{date} {level} {target}: {message}",
-                        date = now.format("%Y-%m-%dT%H:%M:%S%.6fZ"),
+                        date = utc_log_stamp(jiff::Timestamp::now()),
                         level = level,
                         target = record.target(),
                         message = message
@@ -389,5 +396,22 @@ mod args_tests {
             .expect("To parse devtools args");
         assert!(args.enable_devtools);
         assert_eq!(args.log_level, LevelFilter::Debug);
+    }
+}
+
+#[cfg(desktop)]
+#[cfg(test)]
+mod log_stamp_tests {
+    use super::utc_log_stamp;
+
+    #[test]
+    fn test_utc_log_stamp_pins_the_log_line_format() {
+        // Worked from the epoch: 2023-11-14T22:13:20.123456Z.
+        let ts = jiff::Timestamp::from_microsecond(1_700_000_000_123_456).unwrap();
+        assert_eq!(utc_log_stamp(ts), "2023-11-14T22:13:20.123456Z");
+        assert_eq!(
+            utc_log_stamp(jiff::Timestamp::from_second(0).unwrap()),
+            "1970-01-01T00:00:00.000000Z"
+        );
     }
 }
