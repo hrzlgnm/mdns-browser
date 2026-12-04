@@ -10,7 +10,7 @@ on:
 
 jobs:
   retry-failed:
-    uses: hrzlgnm/actions/.github/workflows/retry-failed-ci-reusable.yml@0d30078875c008b02cb2575ce5af3bd222ef2ee3 # v2.15.0
+    uses: hrzlgnm/actions/.github/workflows/retry-failed-ci-reusable.yml@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
     permissions:
       actions: write
       contents: read

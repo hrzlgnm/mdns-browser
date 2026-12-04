@@ -56,7 +56,7 @@ jobs:
           persist-credentials: false
 
       - name: 📥🔢☑️
-        uses: hrzlgnm/actions/.github/actions/retry@0d30078875c008b02cb2575ce5af3bd222ef2ee3 # v2.15.0
+        uses: hrzlgnm/actions/.github/actions/retry@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
         env:
           TAG: ${{ needs.tag.outputs.tag }}
           ALGORITHM: ${{ matrix.algorithm }}
