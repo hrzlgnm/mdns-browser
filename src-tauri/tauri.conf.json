@@ -58,7 +58,7 @@
         }
     },
     "productName": "mdns-browser",
-    "version": "2.10.1",
+    "version": "2.11.0",
     "identifier": "com.github.hrzlgnm.mdns-browser",
     "plugins": {
         "updater": {
