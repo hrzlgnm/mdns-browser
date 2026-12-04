@@ -134,7 +134,7 @@ jobs:
       tagName: ${{ needs.release-please.outputs.tag_name }}
 
   sign_artifacts:
-    needs: [release-please, build_desktop]
+    needs: [release-please, build_desktop, build_android]
     if: needs.release-please.outputs.release_created == 'true'
     name: "✍️ Sign Release Artifacts"
     runs-on: ubuntu-latest
