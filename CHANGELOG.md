@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.1](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.0...v2.11.1) (2026-12-05)
+
+
+### Dependencies
+
+* lock file maintenance ([#3147](https://github.com/hrzlgnm/mdns-browser/issues/3147)) ([9809292](https://github.com/hrzlgnm/mdns-browser/commit/98092922fcd297c84865e53511e79d424cb6b889))
+* lock file maintenance ([#3150](https://github.com/hrzlgnm/mdns-browser/issues/3150)) ([12872bf](https://github.com/hrzlgnm/mdns-browser/commit/12872bf8f46db889c5e81e6d422b45432c9938bf))
+* replace unmaintained chrono with jiff ([#3145](https://github.com/hrzlgnm/mdns-browser/issues/3145)) ([3e9150f](https://github.com/hrzlgnm/mdns-browser/commit/3e9150fe3aab3154592acc70afdd12a142af59e8))
+* update dependency sccache to v0.21.0 ([#3146](https://github.com/hrzlgnm/mdns-browser/issues/3146)) ([24b1189](https://github.com/hrzlgnm/mdns-browser/commit/24b11891872138308a3f372e06fd321e495338e2))
+* update dependency vite to v8.4.1 ([#3148](https://github.com/hrzlgnm/mdns-browser/issues/3148)) ([b433483](https://github.com/hrzlgnm/mdns-browser/commit/b433483193d0508007e089bf32e8be11ce3ddfa4))
+* update pnpm to v12.26.0 ([#3149](https://github.com/hrzlgnm/mdns-browser/issues/3149)) ([e82f761](https://github.com/hrzlgnm/mdns-browser/commit/e82f7619469363103c81b33e9f8235719ad49706))
+
+
+### Code Refactoring
+
+* remove the temporary signature-availability probe ([#3143](https://github.com/hrzlgnm/mdns-browser/issues/3143)) ([6eddb23](https://github.com/hrzlgnm/mdns-browser/commit/6eddb232d961db4f01b6580cf931e2370cadb4dd))
+
 ## [2.11.0](https://github.com/hrzlgnm/mdns-browser/compare/v2.10.1...v2.11.0) (2026-12-04)
 
 
