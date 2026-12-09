@@ -214,7 +214,7 @@ importers:
         version: 0.4.0
       tauri-plugin-mdns-api:
         specifier: ^0.5.0
-        version: 0.5.1
+        version: 0.5.2
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1
@@ -1312,8 +1312,8 @@ packages:
   tauri-plugin-android-update-api@0.4.0:
     resolution: {integrity: sha512-CpFp7X1knGna6QmV1XPmg8UuZNq2tUd9khoaeaNIc595z10URR+ARlXd2hZSb2sDR9rgl9PejpJ8bGI43+oHcg==}
 
-  tauri-plugin-mdns-api@0.5.1:
-    resolution: {integrity: sha512-B7g0Y3bIkUSEnQAY5HdVnKTNoHD50PCYJhWHC7LrkMfpuzsoxW5W7Lf63bLEQkqRSlFwDJD91TaIYUotng6L0Q==}
+  tauri-plugin-mdns-api@0.5.2:
+    resolution: {integrity: sha512-yvQ5o0Dk1RDskjUF6183JVbATeha/BqapfwrrYnpaNvjw4qDlgFknAQvJQidWCv8BruNRq7ZBNp+0omNeGq7rw==}
 
   tinybench@6.2.5:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
@@ -2487,7 +2487,7 @@ snapshots:
     dependencies:
       '@tauri-apps/api': 2.13.0
 
-  tauri-plugin-mdns-api@0.5.1:
+  tauri-plugin-mdns-api@0.5.2:
     dependencies:
       '@tauri-apps/api': 2.13.0
 
