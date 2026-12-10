@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.2](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.1...v2.11.2) (2026-12-09)
+
+
+### Dependencies
+
+* lock file maintenance ([#3167](https://github.com/hrzlgnm/mdns-browser/issues/3167)) ([3cf2727](https://github.com/hrzlgnm/mdns-browser/commit/3cf27272935ce595be03ffbd2d3110e63fff318c))
+* lock file maintenance ([#3169](https://github.com/hrzlgnm/mdns-browser/issues/3169)) ([e8c9cb1](https://github.com/hrzlgnm/mdns-browser/commit/e8c9cb16028500427a999ffab53d535baa14aeba))
+* update archlinux:base-devel docker digest to 4ae2382 ([#3160](https://github.com/hrzlgnm/mdns-browser/issues/3160)) ([d0e2a8e](https://github.com/hrzlgnm/mdns-browser/commit/d0e2a8e948afaa90f1e813f1d451063418a68196))
+* update dependency @fontsource-variable/inter to v5.3.1 ([#3166](https://github.com/hrzlgnm/mdns-browser/issues/3166)) ([9af236c](https://github.com/hrzlgnm/mdns-browser/commit/9af236c9d6ae6274665f3fd1fe1ca138389f4db9))
+* update dependency @sveltejs/kit to v3.5.0 ([#3159](https://github.com/hrzlgnm/mdns-browser/issues/3159)) ([938da2b](https://github.com/hrzlgnm/mdns-browser/commit/938da2bf2530d931c2af5ef0053587256181614b))
+* update dependency @sveltejs/vite-plugin-svelte to v7.3.3 ([#3153](https://github.com/hrzlgnm/mdns-browser/issues/3153)) ([b7fb29e](https://github.com/hrzlgnm/mdns-browser/commit/b7fb29e44182b35779e8b9779162791e58c9fdb2))
+* update dependency prettier to v3.10.2 ([#3154](https://github.com/hrzlgnm/mdns-browser/issues/3154)) ([c3e12e4](https://github.com/hrzlgnm/mdns-browser/commit/c3e12e42d04ad93bfe629764c9169ade39bc19c3))
+* update dependency svelte to v5.60.0 ([#3151](https://github.com/hrzlgnm/mdns-browser/issues/3151)) ([b394ce4](https://github.com/hrzlgnm/mdns-browser/commit/b394ce4e5e36f4a0072176d624d7d2193a76f596))
+* update dependency svelte to v5.60.1 ([#3155](https://github.com/hrzlgnm/mdns-browser/issues/3155)) ([045bf9c](https://github.com/hrzlgnm/mdns-browser/commit/045bf9ccd8458c2c46e36e755534e36efd6eec1b))
+* update dependency svelte to v5.60.2 ([#3157](https://github.com/hrzlgnm/mdns-browser/issues/3157)) ([3efeb16](https://github.com/hrzlgnm/mdns-browser/commit/3efeb16d78529d63b15157ffe2d73f1118a156f6))
+* update ghcr.io/hrzlgnm/mdns-browser-arch-aur-builder:v1 docker digest to afb34c7 ([#3161](https://github.com/hrzlgnm/mdns-browser/issues/3161)) ([3cdd33d](https://github.com/hrzlgnm/mdns-browser/commit/3cdd33d3a0ae6450374fe6700e3e3513a97f3208))
+* update googleapis/release-please-action digest to 21a2b05 ([#3162](https://github.com/hrzlgnm/mdns-browser/issues/3162)) ([5a2f190](https://github.com/hrzlgnm/mdns-browser/commit/5a2f190a49b242972cb4380933c6da672ea4d4b9))
+* update pnpm to v12.27.0 ([#3164](https://github.com/hrzlgnm/mdns-browser/issues/3164)) ([44a578d](https://github.com/hrzlgnm/mdns-browser/commit/44a578d7a1361019a8b6310e96a34afb7c158b52))
+* update rust crate jiff to v1.1.1 ([#3165](https://github.com/hrzlgnm/mdns-browser/issues/3165)) ([963f1ea](https://github.com/hrzlgnm/mdns-browser/commit/963f1ea06fc025ec43b02a7c8f8ffbea0cdfe30a))
+* update rust crate serde to v1.0.230 ([#3163](https://github.com/hrzlgnm/mdns-browser/issues/3163)) ([72ff5a2](https://github.com/hrzlgnm/mdns-browser/commit/72ff5a2fedbc0d097e382b4e04a2fe5d132aab48))
+* update rust crate serde_json to v1.0.156 ([#3156](https://github.com/hrzlgnm/mdns-browser/issues/3156)) ([723f04d](https://github.com/hrzlgnm/mdns-browser/commit/723f04d59797793c6b37105ed2eccc40c065299d))
+* update rust crate serde_json to v1.0.157 ([#3158](https://github.com/hrzlgnm/mdns-browser/issues/3158)) ([86b36ec](https://github.com/hrzlgnm/mdns-browser/commit/86b36ec8319386fdfd8fd5546c23090d3f792c3b))
+* update tauri-plugin-mdns to v0.5.2 ([#3168](https://github.com/hrzlgnm/mdns-browser/issues/3168)) ([12537f8](https://github.com/hrzlgnm/mdns-browser/commit/12537f814977d35e4a253e985be5490cbbc3153e))
+
 ## [2.11.1](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.0...v2.11.1) (2026-12-05)
 
 
