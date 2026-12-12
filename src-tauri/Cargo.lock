@@ -2423,7 +2423,7 @@ dependencies = [
 
 [[package]]
 name = "mdns-browser"
-version = "2.11.2"
+version = "2.11.3"
 dependencies = [
  "clap",
  "jiff 1.1.1",
