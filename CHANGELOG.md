@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.3](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.2...v2.11.3) (2026-12-12)
+
+
+### Bug Fixes
+
+* name AUR signature source .sig so makepkg verifies it ([#3180](https://github.com/hrzlgnm/mdns-browser/issues/3180)) ([5cd56f1](https://github.com/hrzlgnm/mdns-browser/commit/5cd56f1166acc44d43e2631a1d6303f5e3d8f734))
+
+
+### Dependencies
+
+* lock file maintenance ([#3181](https://github.com/hrzlgnm/mdns-browser/issues/3181)) ([b4b5a0d](https://github.com/hrzlgnm/mdns-browser/commit/b4b5a0d6610e3d9b7b10a56e8735a2fd0e529466))
+* update dependency @sveltejs/kit to v3.5.1 ([#3173](https://github.com/hrzlgnm/mdns-browser/issues/3173)) ([e87424d](https://github.com/hrzlgnm/mdns-browser/commit/e87424d08c3bddaabb2a9cf1107a0dca149e2e1e))
+* update dependency @sveltejs/kit to v3.5.2 ([#3176](https://github.com/hrzlgnm/mdns-browser/issues/3176)) ([946e8f6](https://github.com/hrzlgnm/mdns-browser/commit/946e8f682df7ea8d84bc2daa48660e104dd15b56))
+* update dependency eslint-config-prettier to v10.2.0 ([#3178](https://github.com/hrzlgnm/mdns-browser/issues/3178)) ([0aca228](https://github.com/hrzlgnm/mdns-browser/commit/0aca2282f16a53ef1764f6d6b780a95ab929b001))
+* update dependency typescript-eslint to v8.75.0 ([#3174](https://github.com/hrzlgnm/mdns-browser/issues/3174)) ([7bee416](https://github.com/hrzlgnm/mdns-browser/commit/7bee4164bf3b467335643d2e9df2cdfbc861742d))
+* update dependency vite to v8.4.2 ([#3177](https://github.com/hrzlgnm/mdns-browser/issues/3177)) ([568d7c6](https://github.com/hrzlgnm/mdns-browser/commit/568d7c6851c36dbeda0b4fc4c40123b50ea57579))
+* update dtolnay/rust-toolchain digest to e3de266 ([#3170](https://github.com/hrzlgnm/mdns-browser/issues/3170)) ([bf49862](https://github.com/hrzlgnm/mdns-browser/commit/bf49862feeb89cee35350024a3849738dc7fc49b))
+* update googleapis/release-please-action digest to 668c1de ([#3171](https://github.com/hrzlgnm/mdns-browser/issues/3171)) ([6d087da](https://github.com/hrzlgnm/mdns-browser/commit/6d087da00097f54d0901db1a9d0c3960ce32789c))
+* update pnpm to v12.28.0 ([#3175](https://github.com/hrzlgnm/mdns-browser/issues/3175)) ([59b0273](https://github.com/hrzlgnm/mdns-browser/commit/59b02733d0407d41d845e99e1599b3e53f3c3e59))
+* update rust crate tokio to v1.54.2 ([#3179](https://github.com/hrzlgnm/mdns-browser/issues/3179)) ([33daa52](https://github.com/hrzlgnm/mdns-browser/commit/33daa523948a2535c8b775be958ffd7a87920e25))
+
 ## [2.11.2](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.1...v2.11.2) (2026-12-09)
 
 
