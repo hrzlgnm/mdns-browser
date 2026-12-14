@@ -23,7 +23,10 @@ env:
 
 concurrency:
   # On main, we want all builds to complete even if merging happens faster to make it easier to discover at which point something broke.
-  group: ${{ github.ref == 'refs/heads/main' && format('ci-main-{0}', github.sha) || format('ci-{0}', github.ref) }}
+  # On a PR, a newer push cancels the older run, keyed on the base commit too: when a stacked PR's base branch moves, GitHub sends two
+  # synchronize events for the same head, one with the old base and one with the new. In one group, one of them got cancelled before
+  # any job ran, and that empty check suite hid the required "CI Status" from the stack merge.
+  group: ${{ github.ref == 'refs/heads/main' && format('ci-main-{0}', github.sha) || format('ci-{0}-{1}', github.ref, github.event.pull_request.base.sha) }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
