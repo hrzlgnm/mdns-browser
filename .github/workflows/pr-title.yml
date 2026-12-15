@@ -1,0 +1,38 @@
+# Copyright 2026 hrzlgnm
+# SPDX-License-Identifier: MIT
+
+name: PR Title
+
+on:
+  pull_request:
+    # `edited` lives here, not in ci.yml: bots appending to the PR description must not re-run
+    # (and cancel) the full suite against unchanged code, but a title edit must still be
+    # revalidated. This workflow is cheap (no checkout, ubuntu-slim), and the check it reports
+    # is required by the ruleset on main, alongside CI Status.
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    name: Conventional Commit title
+    runs-on: ubuntu-slim
+    permissions: {}
+    steps:
+      # PRs are squash-merged with the PR title as the commit message, so the title must be a
+      # Conventional Commit. Types match the changelog sections in release-please-config.json.
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|perf|revert|deps|docs|style|chore|refactor|test|build|ci)(\([a-z0-9._/-]+\))?!?: [^ ].*$'
+          if [[ "$TITLE" =~ $pattern ]]; then
+            echo "OK: $TITLE"
+          else
+            echo "::error::PR title is not a Conventional Commit: \"$TITLE\". Expected e.g. \"feat(sync): add ETag reconcile\". Allowed types: feat fix perf revert deps docs style chore refactor test build ci."
+            exit 1
+          fi
