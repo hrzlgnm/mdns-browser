@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.4](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.3...v2.11.4) (2026-12-19)
+
+
+### Dependencies
+
+* lock file maintenance ([#3186](https://github.com/hrzlgnm/mdns-browser/issues/3186)) ([d4412ac](https://github.com/hrzlgnm/mdns-browser/commit/d4412ac8fda28ecdee33959558f8e31a0b49e685))
+* update archlinux:base-devel docker digest to 77c2501 ([#3192](https://github.com/hrzlgnm/mdns-browser/issues/3192)) ([aeb976a](https://github.com/hrzlgnm/mdns-browser/commit/aeb976a73ba8324a031c6ed045a63d1b73cc1621))
+* update dependency @sveltejs/kit to v3.5.3 ([#3202](https://github.com/hrzlgnm/mdns-browser/issues/3202)) ([d31aa24](https://github.com/hrzlgnm/mdns-browser/commit/d31aa2418bd20d7f65ebf4e7c823e614805f03df))
+* update dependency @sveltejs/load-config to v0.2.4 ([#3189](https://github.com/hrzlgnm/mdns-browser/issues/3189)) ([c301e57](https://github.com/hrzlgnm/mdns-browser/commit/c301e574b9f30cb299624549a0d9fe17ba7757d1))
+* update dependency @types/node to v26.6.12 ([#3185](https://github.com/hrzlgnm/mdns-browser/issues/3185)) ([fd9ea48](https://github.com/hrzlgnm/mdns-browser/commit/fd9ea489271ce1c1bba6aff4dbe60d1d983d07f4))
+* update dependency cargo-nextest to v0.9.154 ([#3193](https://github.com/hrzlgnm/mdns-browser/issues/3193)) ([95ffe26](https://github.com/hrzlgnm/mdns-browser/commit/95ffe2628aab023b6bbf751f05f8ac3558649b4d))
+* update dependency eslint to v10.17.0 ([#3190](https://github.com/hrzlgnm/mdns-browser/issues/3190)) ([4fd130b](https://github.com/hrzlgnm/mdns-browser/commit/4fd130b16972fde4618b864b9df4263f5639cb7e))
+* update dependency prettier to v3.10.3 ([#3200](https://github.com/hrzlgnm/mdns-browser/issues/3200)) ([9d863d4](https://github.com/hrzlgnm/mdns-browser/commit/9d863d4ccce3956983c118fce958593ba6f9f902))
+* update dependency svelte to v5.61.0 ([#3199](https://github.com/hrzlgnm/mdns-browser/issues/3199)) ([71fa285](https://github.com/hrzlgnm/mdns-browser/commit/71fa285036b02ef4bcbc167bf9c4e4b96788327d))
+* update dependency svelte to v5.61.1 ([#3207](https://github.com/hrzlgnm/mdns-browser/issues/3207)) ([42a8711](https://github.com/hrzlgnm/mdns-browser/commit/42a87115c0f7a9a1b67a7469586959742bb1be0f))
+* update dependency svelte-check to v4.8.0 ([#3191](https://github.com/hrzlgnm/mdns-browser/issues/3191)) ([c3f1e8b](https://github.com/hrzlgnm/mdns-browser/commit/c3f1e8bc58cab77bb42d4a63aaf9071478848ace))
+* update dependency svelte-check to v4.8.1 ([#3206](https://github.com/hrzlgnm/mdns-browser/issues/3206)) ([0801026](https://github.com/hrzlgnm/mdns-browser/commit/08010263e70b324a3215f1def447b1974fba241c))
+* update dependency typescript-eslint to v8.76.0 ([#3204](https://github.com/hrzlgnm/mdns-browser/issues/3204)) ([9f9bcc6](https://github.com/hrzlgnm/mdns-browser/commit/9f9bcc665cbf9984a8662239140548e8b18587d6))
+* update dependency unplugin-icons to v24.0.1 ([#3198](https://github.com/hrzlgnm/mdns-browser/issues/3198)) ([ddca27a](https://github.com/hrzlgnm/mdns-browser/commit/ddca27ace7cba1c16ce12035785d47b54e488d12))
+* update dependency vite to v8.4.3 ([#3201](https://github.com/hrzlgnm/mdns-browser/issues/3201)) ([a89e8f7](https://github.com/hrzlgnm/mdns-browser/commit/a89e8f7df276e67021491ed1df7a3efc21455254))
+* update dependency vite to v8.4.4 ([#3208](https://github.com/hrzlgnm/mdns-browser/issues/3208)) ([aa5c032](https://github.com/hrzlgnm/mdns-browser/commit/aa5c032a293437714f8cd59b124b02386dc4d91f))
+* update ghcr.io/hrzlgnm/mdns-browser-arch-aur-builder:v1 docker digest to a42e92a ([#3194](https://github.com/hrzlgnm/mdns-browser/issues/3194)) ([50a6322](https://github.com/hrzlgnm/mdns-browser/commit/50a6322fee4f4fc8b6618aba830c7c12a6e678e0))
+* update ghcr.io/hrzlgnm/mdns-browser-arch-aur-builder:v1 docker digest to b774611 ([#3196](https://github.com/hrzlgnm/mdns-browser/issues/3196)) ([9e3b938](https://github.com/hrzlgnm/mdns-browser/commit/9e3b9381a2023675e85bdc8b24d7b0b7952e1434))
+* update ghcr.io/hrzlgnm/mdns-browser-ubuntu-builder:v1 docker digest to 68c494a ([#3197](https://github.com/hrzlgnm/mdns-browser/issues/3197)) ([07d79b4](https://github.com/hrzlgnm/mdns-browser/commit/07d79b49293862d65c10915e91bf826dd839781d))
+* update googleapis/release-please-action digest to 27f1e90 ([#3205](https://github.com/hrzlgnm/mdns-browser/issues/3205)) ([0f71b88](https://github.com/hrzlgnm/mdns-browser/commit/0f71b88aca85d118db560aeaa85e1c47e9d9ebc2))
+* update googleapis/release-please-action digest to 551209b ([#3188](https://github.com/hrzlgnm/mdns-browser/issues/3188)) ([27ae762](https://github.com/hrzlgnm/mdns-browser/commit/27ae762da01f3b64ac85d7309215ca116b83ffed))
+* update pnpm to v12.29.0 ([#3184](https://github.com/hrzlgnm/mdns-browser/issues/3184)) ([616f7d3](https://github.com/hrzlgnm/mdns-browser/commit/616f7d3086409194eae3d789eddcc08b30ee0190))
+* update tauri monorepo ([#3182](https://github.com/hrzlgnm/mdns-browser/issues/3182)) ([6456fa1](https://github.com/hrzlgnm/mdns-browser/commit/6456fa18747e1f9930883f927812e6cc2b687524))
+* update tauri-apps/tauri-action action to v1.0.1 ([#3203](https://github.com/hrzlgnm/mdns-browser/issues/3203)) ([8b82ac0](https://github.com/hrzlgnm/mdns-browser/commit/8b82ac0b45ebedf6f4321398d741f2d19eaabfff))
+
+
+### Continuous Integration
+
+* add PR title check workflow ([#3195](https://github.com/hrzlgnm/mdns-browser/issues/3195)) ([ab1572f](https://github.com/hrzlgnm/mdns-browser/commit/ab1572f4117c5ca7e2e5cb790ba727ec4fc86866))
+* key the PR concurrency group on the base commit too ([#3187](https://github.com/hrzlgnm/mdns-browser/issues/3187)) ([381f379](https://github.com/hrzlgnm/mdns-browser/commit/381f3793079dc4e730194862210218ef868f7674))
+
 ## [2.11.3](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.2...v2.11.3) (2026-12-12)
 
 
