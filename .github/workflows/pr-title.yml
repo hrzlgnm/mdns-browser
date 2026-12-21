@@ -14,9 +14,10 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: pr-title-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+# No concurrency group: a newer event cancelling an older run leaves a
+# cancelled "Conventional Commit title" check on the commit, which the
+# ruleset on main does not treat as passed. The job is cheap (ubuntu-slim, no
+# checkout), so every run completes instead.
 
 jobs:
   pr-title:
