@@ -5381,9 +5381,9 @@ dependencies = [
 
 [[package]]
 name = "webkit2gtk-nvidia-quirk"
-version = "2.3.0"
+version = "2.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f825e744183ae3171ad2f02f3148398cf2ca02ea6bbb25b51bd5fa2fabdc1e5"
+checksum = "0d5673604ae56dadf594ba0b1698141c4949ee9ce65fd1e1b6a4d9c69c0164b4"
 
 [[package]]
 name = "webkit2gtk-sys"
