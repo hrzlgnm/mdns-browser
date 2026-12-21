@@ -8,7 +8,9 @@ use clap::Parser;
 #[cfg(desktop)]
 use tauri::{AppHandle, Manager};
 #[cfg(all(target_os = "linux", desktop))]
-use webkit2gtk_nvidia_quirk::{apply_workaround_with_options, ApplyWorkaroundOptions};
+use webkit2gtk_nvidia_quirk::{
+    apply_workaround_with_options_and_webkit_version, ApplyWorkaroundOptions,
+};
 
 #[tauri::command]
 #[cfg(mobile)]
@@ -246,7 +248,10 @@ pub fn run() {
                 .force_disable_dmabuf(args.disable_dmabuf_renderer)
                 .force_disable_nv_explicit_sync(args.disable_nv_explicit_sync)
                 .verbose(args.nvidia_workaround_verbose);
-            apply_workaround_with_options(options);
+            apply_workaround_with_options_and_webkit_version(
+                options,
+                tauri::webview_version().ok().as_deref(),
+            );
         }
     }
 
