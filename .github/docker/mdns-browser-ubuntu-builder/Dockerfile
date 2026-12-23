@@ -11,6 +11,7 @@ RUN apt-get update \
     git \
     gh \
     jq \
+    libayatana-appindicator3-dev \
     librsvg2-dev \
     libwebkit2gtk-4.1-dev \
     && rm -rf /var/lib/apt/lists/*

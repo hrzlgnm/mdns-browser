@@ -15,10 +15,12 @@ RUN pacman -Syu --noconfirm \
     github-cli \
     gtk3 \
     jq \
+    libayatana-appindicator \
     librsvg \
     namcap \
     nodejs \
     openssh \
+    patchelf \
     pnpm \
     rust \
     webkit2gtk-4.1 \
