@@ -39,7 +39,7 @@ jobs:
           - os: "ubuntu-latest"
             symbol: 🐧
             platform: Linux
-            container_image: ghcr.io/hrzlgnm/mdns-browser-ubuntu-builder:v1@sha256:68c494ab49956c670ce4f5f3d66ece2e3c29f43acc7d82b7e4821cc11d197b8f
+            container_image: ghcr.io/hrzlgnm/mdns-browser-ubuntu-builder:v1@sha256:fd11a68c2d55e5f956b4d797d563a8010f49a8d1d8fc0d01d8253c0346aff873
           - os: "macos-latest"
             symbol: 🍏
             platform: macOS
