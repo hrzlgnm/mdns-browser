@@ -10,6 +10,7 @@ RUN apt-get update \
     file \
     git \
     gh \
+    gpg \
     jq \
     libayatana-appindicator3-dev \
     librsvg2-dev \
