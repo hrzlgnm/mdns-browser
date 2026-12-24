@@ -46,7 +46,7 @@ jobs:
       - lint-scripts
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/hrzlgnm/mdns-browser-arch-aur-builder:v1@sha256:d2b620141b2211b2c6b634bcf57a2a4dcf1896ccf2b74a32798a0a7472c5708f
+      image: ghcr.io/hrzlgnm/mdns-browser-arch-aur-builder:v1@sha256:3187ff27c5ebac34892200561db8b5c853ac169b39ce67f41c7fe1432f1ca062
     strategy:
       fail-fast: false
       matrix:
