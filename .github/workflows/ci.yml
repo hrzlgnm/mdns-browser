@@ -10,11 +10,6 @@ on:
       - main
   workflow_dispatch:
   # measure against bitrot
-  # also rotates docker images monthly, by pushing new docker images
-  # the rotation will happen by renovate
-  # rotate the images in the middle of the month,
-  # to avoid duplicate rotations at the beginning of the month,
-  # as the source docker images are also mostly rotated once a month
   schedule:
     - cron: "0 0 15 * *"
 
@@ -73,7 +68,6 @@ jobs:
       aur: ${{ steps.filter.outputs.aur }}
       branch: ${{ steps.branch.outputs.branch }}
       desktop: ${{ steps.filter.outputs.desktop }}
-      docker: ${{ steps.filter.outputs.docker }}
       lint: ${{ steps.filter.outputs.lint }}
       tauri: ${{ steps.filter.outputs.tauri }}
       tests: ${{ steps.filter.outputs.tests }}
@@ -110,8 +104,6 @@ jobs:
               - 'src-tauri/icons/*.png'
               - 'src-tauri/icons/*.svg'
               - 'src-tauri/tauri.conf.json'
-            docker:
-              - '.github/docker/**'
             tauri:
               - '.github/actions/setup-*/**'
               - '.github/actions/pnpm-setup/**'
@@ -238,20 +230,6 @@ jobs:
     if: always() && needs.check-release.outputs.is_release != 'true' && ( github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' )
     uses: ./.github/workflows/cache-tools-reusable.yml
 
-  docker:
-    name: "🐳"
-    needs:
-      - changes
-      - actionlint
-    if: needs.changes.outputs.docker == 'true'
-    permissions:
-      contents: read # needed to checkout code for docker build
-      packages: write # needed to push to GHCR
-
-    uses: hrzlgnm/actions/.github/workflows/docker-reusable.yml@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
-    with:
-      branch: ${{ needs.changes.outputs.branch }}
-
   lockfile-fresh:
     name: "🔒 Lockfile Fresh"
     needs:
@@ -370,7 +348,6 @@ jobs:
       - tests
       - android
       - desktop
-      - docker
       - cache-tools
       - lockfile-fresh
       - spdx
@@ -393,7 +370,6 @@ jobs:
             tests,
             android,
             desktop,
-            docker,
             cache-tools,
             lockfile-fresh
           jobs: ${{ toJSON(needs) }}
