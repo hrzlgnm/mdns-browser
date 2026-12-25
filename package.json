@@ -51,7 +51,7 @@
     "svelte": "5.63.0",
     "svelte-check": "4.8.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "unplugin-icons": "24.0.1",
     "vite": "8.4.5",
     "vitest": "5.1.2"
