@@ -65,7 +65,7 @@ jobs:
         uses: ./.github/actions/pnpm-setup
 
       - name: 📦 Install frontend dependencies
-        uses: hrzlgnm/actions/.github/actions/retry@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+        uses: hrzlgnm/actions/.github/actions/retry@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
         with:
           command: pnpm install --frozen-lockfile
 
