@@ -5,6 +5,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.5](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.4...v2.11.5) (2026-12-26)
+
+
+### Dependencies
+
+* update archlinux:base-devel docker digest to 754e593 ([#3218](https://github.com/hrzlgnm/mdns-browser/issues/3218)) ([b18a68a](https://github.com/hrzlgnm/mdns-browser/commit/b18a68ab66ff36be65b1951179553b9721e33aca))
+* update dependency @sveltejs/adapter-static to v4.0.2 ([#3231](https://github.com/hrzlgnm/mdns-browser/issues/3231)) ([f12a3f4](https://github.com/hrzlgnm/mdns-browser/commit/f12a3f4378ad89ccbaeef7b922c97c2272e1002b))
+* update dependency @sveltejs/kit to v3.6.0 ([#3232](https://github.com/hrzlgnm/mdns-browser/issues/3232)) ([e00083f](https://github.com/hrzlgnm/mdns-browser/commit/e00083fd007d46658f40a81c657a6add1fc77fa4))
+* update dependency @sveltejs/kit to v3.7.0 ([#3235](https://github.com/hrzlgnm/mdns-browser/issues/3235)) ([d1d3c71](https://github.com/hrzlgnm/mdns-browser/commit/d1d3c71fbdf5a307f8471fc8834be4f47a7208ef))
+* update dependency @sveltejs/vite-plugin-svelte to v7.4.0 ([#3233](https://github.com/hrzlgnm/mdns-browser/issues/3233)) ([df36724](https://github.com/hrzlgnm/mdns-browser/commit/df36724777ddf8040068fc7de1a56204c6decf91))
+* update dependency globals to v17.15.1 ([#3229](https://github.com/hrzlgnm/mdns-browser/issues/3229)) ([895bc96](https://github.com/hrzlgnm/mdns-browser/commit/895bc960767b36dc442dac673e1faeffc04fa5e3))
+* update dependency sccache to v0.23.0 ([#3223](https://github.com/hrzlgnm/mdns-browser/issues/3223)) ([e64b54d](https://github.com/hrzlgnm/mdns-browser/commit/e64b54d2f64b6cf13467e538ffdd601c82993860))
+* update dependency svelte to v5.62.0 ([#3221](https://github.com/hrzlgnm/mdns-browser/issues/3221)) ([358729c](https://github.com/hrzlgnm/mdns-browser/commit/358729c4faca01e92c4d326c5d22f227d6776b5f))
+* update dependency svelte-check to v4.8.2 ([#3230](https://github.com/hrzlgnm/mdns-browser/issues/3230)) ([8a707b6](https://github.com/hrzlgnm/mdns-browser/commit/8a707b67cef285a64166b56358d9e661de93306b))
+* update dependency typescript-eslint to v8.77.0 ([#3228](https://github.com/hrzlgnm/mdns-browser/issues/3228)) ([e4ade48](https://github.com/hrzlgnm/mdns-browser/commit/e4ade48c31563c1983caabfdb1e5f1d14ab0ce05))
+* update dependency vite to v8.4.5 ([#3227](https://github.com/hrzlgnm/mdns-browser/issues/3227)) ([4df06a2](https://github.com/hrzlgnm/mdns-browser/commit/4df06a20bef7b4e588a776c528a0f1d3ad6a35cc))
+* update ghcr.io/hrzlgnm/mdns-browser-arch-aur-builder:v1 docker digest to 3187ff2 ([#3225](https://github.com/hrzlgnm/mdns-browser/issues/3225)) ([bdc5330](https://github.com/hrzlgnm/mdns-browser/commit/bdc533077ae1bedd04fb7b9dc1b04680833cba92))
+* update ghcr.io/hrzlgnm/mdns-browser-arch-aur-builder:v1 docker digest to d2b6201 ([#3220](https://github.com/hrzlgnm/mdns-browser/issues/3220)) ([a163762](https://github.com/hrzlgnm/mdns-browser/commit/a16376294a4170709400ae1d60d34698d934c04f))
+* update ghcr.io/hrzlgnm/mdns-browser-ubuntu-builder:v1 docker digest to f629282 ([#3226](https://github.com/hrzlgnm/mdns-browser/issues/3226)) ([a4008f8](https://github.com/hrzlgnm/mdns-browser/commit/a4008f8b36b4b62a6ed6a73b4afe72d1fc07831e))
+* update hrzlgnm/actions action to v2.17.0 ([#3236](https://github.com/hrzlgnm/mdns-browser/issues/3236)) ([6525806](https://github.com/hrzlgnm/mdns-browser/commit/6525806d1cd4833b9110f0a88ebb82cd856be8cf))
+
+
+### Miscellaneous Chores
+
+* add gpg to the ubuntu builder image ([#3224](https://github.com/hrzlgnm/mdns-browser/issues/3224)) ([e1619ba](https://github.com/hrzlgnm/mdns-browser/commit/e1619bab910879bd94c98f1e4041d2bb242cf3b8))
+* add the tray icon library to the builder images ([#3222](https://github.com/hrzlgnm/mdns-browser/issues/3222)) ([96a5f71](https://github.com/hrzlgnm/mdns-browser/commit/96a5f71063d67610935f306c6c90aeea809eb7fc))
+
+
+### Continuous Integration
+
+* use shared Tauri builder images ([#3234](https://github.com/hrzlgnm/mdns-browser/issues/3234)) ([33d430b](https://github.com/hrzlgnm/mdns-browser/commit/33d430bcad4f372e0e0a1970ffcef836a63eeade))
+
 ## [2.11.4](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.3...v2.11.4) (2026-12-21)
 
 
