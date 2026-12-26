@@ -91,7 +91,7 @@ jobs:
       contents: read
       pull-requests: read
     name: "✅ Approve Release PR workflows"
-    uses: hrzlgnm/actions/.github/workflows/approve-bot-pr-reusable.yml@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+    uses: hrzlgnm/actions/.github/workflows/approve-bot-pr-reusable.yml@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
     with:
       branch: release-please--branches--main--components--mdns-browser-frontend
 
@@ -142,7 +142,7 @@ jobs:
       contents: write
     steps:
       - name: 🔑 Import signing key
-        uses: hrzlgnm/actions/.github/actions/gpg-setup@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+        uses: hrzlgnm/actions/.github/actions/gpg-setup@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
         with:
           key: ${{ secrets.AUR_GPG_SIGNING_KEY }}
           passphrase: ${{ secrets.AUR_GPG_PASSPHRASE }}

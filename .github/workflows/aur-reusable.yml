@@ -35,7 +35,7 @@ jobs:
 
   lint-scripts:
     name: "🧹 Lint shell scripts"
-    uses: hrzlgnm/actions/.github/workflows/shell-lint-reusable.yml@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+    uses: hrzlgnm/actions/.github/workflows/shell-lint-reusable.yml@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
     with:
       runs-on: ubuntu-latest
       scripts-dir: packaging/aur
@@ -81,7 +81,7 @@ jobs:
           command: ./packaging/aur/resolve-sha256.sh
 
       - name: 📐 Generate PKGBUILD
-        uses: hrzlgnm/actions/.github/actions/retry@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+        uses: hrzlgnm/actions/.github/actions/retry@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
         env:
           SHA256_EXE: ${{ steps.sha256sums.outputs.sha256_exe }}
           TAG_NAME: ${{ needs.release-info.outputs.tagName }}
@@ -102,13 +102,13 @@ jobs:
           su runner -c "gpg --batch --import '$GITHUB_WORKSPACE/packaging/gpg/hrzlgnm-release.asc'"
 
       - name: 🧹 Check generated PKGBUILD
-        uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+        uses: hrzlgnm/actions/.github/actions/aur-makepkg-lint@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
         with:
           workdir: ~/lint
       - name: 🛠️ Setup AUR packaging
         id: setup
         if: github.event.release.tag_name || inputs.tag_name
-        uses: hrzlgnm/actions/.github/actions/aur-setup@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+        uses: hrzlgnm/actions/.github/actions/aur-setup@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
         with:
           package-name: ${{ matrix.package.name }}
           release-version: ${{ needs.release-info.outputs.version }}
@@ -116,7 +116,7 @@ jobs:
 
       - name: 🌀 Generate PKGBUILD update and publish
         if: (github.event.release.tag_name || inputs.tag_name) && steps.setup.outputs.needs_update != 'false'
-        uses: hrzlgnm/actions/.github/actions/retry@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+        uses: hrzlgnm/actions/.github/actions/retry@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
         env:
           SHA256_EXE: ${{ steps.sha256sums.outputs.sha256_exe }}
           TAG_NAME: ${{ needs.release-info.outputs.tagName }}

@@ -138,7 +138,7 @@ jobs:
     needs:
       - check-release
     if: always() && needs.check-release.outputs.is_release != 'true'
-    uses: hrzlgnm/actions/.github/workflows/spdx-reusable.yml@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+    uses: hrzlgnm/actions/.github/workflows/spdx-reusable.yml@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
     with:
       exclude: |
         **/pnpm-lock.yaml
@@ -148,13 +148,13 @@ jobs:
     needs:
       - check-release
     if: always() && needs.check-release.outputs.is_release != 'true'
-    uses: hrzlgnm/actions/.github/workflows/typos-reusable.yml@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+    uses: hrzlgnm/actions/.github/workflows/typos-reusable.yml@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
 
   actionlint:
     needs:
       - check-release
     if: always() && needs.check-release.outputs.is_release != 'true'
-    uses: hrzlgnm/actions/.github/workflows/actionlint-reusable.yml@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+    uses: hrzlgnm/actions/.github/workflows/actionlint-reusable.yml@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
 
   aur:
     name: AUR
@@ -284,7 +284,7 @@ jobs:
 
       - name: "🔑 Import signing key"
         if: steps.key.outputs.available == 'true'
-        uses: hrzlgnm/actions/.github/actions/gpg-setup@c15d4481dfbb0c6954ef5a1d11b0f56e760e96b9 # v2.16.0
+        uses: hrzlgnm/actions/.github/actions/gpg-setup@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
         with:
           key: ${{ secrets.AUR_GPG_SIGNING_KEY }}
           passphrase: ${{ secrets.AUR_GPG_PASSPHRASE }}
