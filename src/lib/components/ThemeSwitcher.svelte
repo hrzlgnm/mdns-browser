@@ -111,7 +111,7 @@
           id={`theme-option-${i}`}
           role="option"
           aria-selected={option.value === $currentTheme}
-          class:active={i === activeIndex}
+          class={{ active: i === activeIndex }}
         >
           <button
             type="button"

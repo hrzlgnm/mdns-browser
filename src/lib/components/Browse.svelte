@@ -315,7 +315,7 @@
                 id={`service-type-option-${i}`}
                 role="option"
                 aria-selected={i === activeIndex}
-                class:active={i === activeIndex}
+                class={{ active: i === activeIndex }}
               >
                 <button
                   type="button"
@@ -367,7 +367,7 @@
                 id={`sort-option-${i}`}
                 role="option"
                 aria-selected={option.value === sortValue}
-                class:active={i === sortActiveIndex}
+                class={{ active: i === sortActiveIndex }}
               >
                 <button
                   type="button"
