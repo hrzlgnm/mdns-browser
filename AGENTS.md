@@ -96,6 +96,9 @@ pnpm run crap && \
 actionlint .github/workflows/*.yml
 ```
 
+When a commit changes Rust functions, also run the Rust
+[CRAP gate](#crap-gates); it needs extra tools and an instrumented build.
+
 A commit that changes only Markdown (`*.md`) runs only
 `pnpm run format:check` and `typos`, in place of the full check and
 the release build.
