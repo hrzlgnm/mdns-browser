@@ -62,7 +62,7 @@ the function; there is no allowlist.
 ```bash
 # Rust (needs cargo-llvm-cov 0.9.4 and cargo-crap 0.13.0)
 cargo llvm-cov --workspace --locked --lcov --output-path target/lcov.info
-cargo crap --workspace --lcov target/lcov.info --fail-above
+cargo crap --workspace --lcov target/lcov.info --base origin/main --fail-changed
 
 # Frontend
 pnpm run test --coverage && pnpm run crap
