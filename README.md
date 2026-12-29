@@ -8,6 +8,7 @@
 [![mdns-browser](https://snapcraft.io/mdns-browser/badge.svg)](https://snapcraft.io/mdns-browser)
 [![License: MIT](https://img.shields.io/github/license/hrzlgnm/mdns-browser)](https://github.com/hrzlgnm/mdns-browser/blob/main/LICENSE)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/hrzlgnm/mdns-browser/ci.yml)](https://github.com/hrzlgnm/mdns-browser/actions)
+[![Test Coverage](https://codecov.io/gh/hrzlgnm/mdns-browser/branch/main/graph/badge.svg)](https://codecov.io/gh/hrzlgnm/mdns-browser)
 
 # mDNS-Browser
 
