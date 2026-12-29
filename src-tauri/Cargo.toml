@@ -47,14 +47,5 @@ devtools = ["tauri/devtools"]
 name = "mdns_browser_lib"
 crate-type = ["staticlib", "cdylib", "lib"]
 
-[profile.release]
-codegen-units = 1
-lto = true
-opt-level = "z"
-panic = "abort"
-debug = true
-split-debuginfo = "packed"
-strip = true
-
 [lints.cargo]
 unused_dependencies = "deny"

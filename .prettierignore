@@ -3,6 +3,7 @@ build/
 package/
 node_modules/
 src-tauri/
+target/
 packaging/
 docs/
 static/

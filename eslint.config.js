@@ -12,7 +12,7 @@ import { loadConfig } from '@sveltejs/load-config'
 const svelteConfig = (await loadConfig('./', { traverse: false }))?.config
 
 export default defineConfig(
-  globalIgnores(['build/', '.svelte-kit/', 'static/']),
+  globalIgnores(['build/', '.svelte-kit/', 'static/', 'target/']),
   js.configs.recommended,
   ts.configs.recommended,
   svelte.configs.recommended,

@@ -3,11 +3,13 @@
 
 /.idea
 /build/
+/target/
 /.svelte-kit/
 /package/
 
 # Gradle build output inside Tauri plugin android modules
 **/android/build/
+/target/
 **/android/.tauri/
 
 # Node dependencies and built JS bindings inside Tauri plugin packages

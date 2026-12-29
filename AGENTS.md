@@ -25,7 +25,7 @@ alias until the JS package exports it).
 
 ## Essential Commands
 
-Run pnpm commands from the repo root and cargo commands from `src-tauri/`.
+Run pnpm and cargo commands from the repo root.
 
 ### Build and Run
 
@@ -67,13 +67,13 @@ npx --yes -p renovate@latest renovate-config-validator .github/renovate.json5
 ### Full check (run before every commit)
 
 ```bash
-(cd src-tauri && cargo fmt -- --check) && \
+cargo fmt -- --check && \
 pnpm run format:check && \
 pnpm run lint && \
 pnpm run check && \
-(cd src-tauri && cargo clippy --tests -- -D warnings) && \
-(cd src-tauri && cargo clippy --release --tests -- -D warnings) && \
-(cd src-tauri && cargo nextest run --profile ci) && \
+cargo clippy --tests -- -D warnings && \
+cargo clippy --release --tests -- -D warnings && \
+cargo nextest run --profile ci && \
 actionlint .github/workflows/*.yml
 ```
 
@@ -116,7 +116,7 @@ All source files must include:
 
 - `cargo fmt` applies and checks formatting; no need to review formatting or import style, the formatter covers it
 - Prefer explicit error handling over `unwrap()`
-- Use workspace dependencies defined in src-tauri/Cargo.toml
+- Add dependencies to src-tauri/Cargo.toml
 - Keep imports at file level, not inside functions
 
 ### JavaScript / TypeScript / Svelte
@@ -179,14 +179,15 @@ All source files must include:
 │   ├── routes/                   # +page.svelte, +layout.ts (ssr = false)
 │   └── lib/                      # api.ts, store.ts, components/
 ├── static/                       # splashscreen.html, app icons source
-├── src-tauri/                    # Tauri backend (cargo workspace root)
+├── src-tauri/                    # Tauri backend (cargo workspace member)
 │   ├── src/                      # Rust backend code
 │   ├── tauri.conf.json           # Tauri configuration
-│   ├── Cargo.toml                # Workspace configuration
-│   └── .config/nextest.toml      # Test configuration
+│   └── Cargo.toml                # Crate manifest, owns the version
 ├── docs/agents/                  # Task-specific agent guides
 ├── scripts/cargo / cargo.bat         # Auditable cargo wrapper for `pnpm tauri` builds
 ├── package.json                  # Frontend dependencies and scripts
+├── Cargo.toml                    # Workspace manifest and release profile
+├── .config/nextest.toml          # Test configuration
 ```
 
 ## Git Conventions
