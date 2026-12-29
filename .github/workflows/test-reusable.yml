@@ -9,6 +9,9 @@ on:
 
 jobs:
   test:
+    permissions:
+      contents: read
+      checks: write # required for action-junit-report annotation
     strategy:
       fail-fast: false
       matrix:
@@ -63,6 +66,9 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write # required for action-junit-report annotation
     name: 🌐✅
     steps:
       - name: 🔄 Checkout
@@ -93,3 +99,84 @@ jobs:
           require_tests: true
           include_passed: true
           check_name: "🌐 JUnit Report"
+
+  # Apart from `test` and without sccache, so instrumented objects stay out of
+  # the build caches.
+  coverage-rust:
+    runs-on: ubuntu-latest
+    name: 🐧☂️
+    container: ghcr.io/hrzlgnm/tauri-builder-ubuntu:v1@sha256:cf3cc40a910e44ac0eb6217098a972525fb8b5b197992d19ae2f857d1d8e3af0
+    permissions:
+      contents: read
+      id-token: write # tokenless Codecov upload via GitHub OIDC
+    steps:
+      - name: 🔄 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: 🦀🚀
+        uses: ./.github/actions/setup-rust-cache
+        with:
+          components: llvm-tools-preview
+
+      - name: 🛠️ cargo-llvm-cov
+        uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
+        with:
+          tool: cargo-llvm-cov@0.9.4
+
+      - name: ☂️ Collect coverage
+        shell: bash
+        run: |
+          mkdir -p coverage
+          cargo llvm-cov --workspace --locked --lcov --output-path coverage/lcov.info
+          # The CRAP gate runs outside this container, where the checkout has
+          # another path.
+          sed -i "s|^SF:$PWD/|SF:|" coverage/lcov.info
+
+      - name: 📤 Keep coverage report for the CRAP gate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-rust
+          path: coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 14
+
+      # Best-effort, by OIDC instead of a token.
+      - name: ☂️ Upload coverage to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        continue-on-error: true # also covers failures before the upload, e.g. OIDC token retrieval
+        with:
+          use_oidc: true
+          files: coverage/lcov.info
+          flags: rust
+          disable_search: true
+          fail_ci_if_error: false
+
+  crap-rust:
+    runs-on: ubuntu-latest
+    name: 🦀💩
+    needs: coverage-rust
+    permissions:
+      contents: read
+      pull-requests: write # post or update the cargo-crap report comment
+    steps:
+      - name: 🔄 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: 📥 Fetch coverage report
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: coverage-rust
+          path: coverage
+
+      - name: 💩 Fail on touched functions above the CRAP threshold
+        uses: minikin/cargo-crap@e55e6649091d7972392d11032a0ed9366610cefa # v1
+        with:
+          lcov: coverage/lcov.info
+          args: --workspace
+          fail-changed: true

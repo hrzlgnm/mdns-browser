@@ -182,8 +182,12 @@ jobs:
     uses: ./.github/workflows/lint-reusable.yml
 
   tests:
+    # The called workflow narrows these down per job.
     permissions:
+      contents: read
       checks: write # required for action-junit-report annotation
+      id-token: write # tokenless Codecov upload via GitHub OIDC
+      pull-requests: write # post or update the cargo-crap report comment
     needs:
       - changes
       - actionlint
