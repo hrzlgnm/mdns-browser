@@ -85,7 +85,8 @@ jobs:
           cache: gradle
           cache-dependency-path: |
             pnpm-lock.yaml
-            src-tauri/Cargo.lock
+            Cargo.lock
+            Cargo.toml
             src-tauri/Cargo.toml
             src-tauri/tauri.conf.json
           # Tauri writes the wrapper distribution after this step, so the

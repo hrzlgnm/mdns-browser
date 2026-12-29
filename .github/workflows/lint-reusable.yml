@@ -24,7 +24,6 @@ jobs:
 
       - name: 📐 Run rustfmt and fail if any warnings
         shell: bash
-        working-directory: src-tauri
         run: |
           cargo fmt -- --check
 
@@ -126,6 +125,5 @@ jobs:
       # Clippy emits metadata only, which sccache cannot cache.
       - name: 📎 Run clippy and fail if any warnings
         shell: bash
-        working-directory: src-tauri
         run: |
           cargo clippy --tests -- -D warnings

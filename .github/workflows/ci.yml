@@ -114,15 +114,16 @@ jobs:
               - 'vite.config.js'
               - 'tsconfig.json'
               - 'eslint.config.js'
+              - 'Cargo.toml'
+              - 'Cargo.lock'
               - 'src-tauri/Cargo.toml'
-              - 'src-tauri/Cargo.lock'
               - 'src-tauri/src/**'
               - 'src-tauri/build.rs'
             lint:
               - '.github/workflows/lint-reusable.yml'
             tests:
               - '.github/workflows/test-reusable.yml'
-              - 'src-tauri/.config/nextest.toml'
+              - '.config/nextest.toml'
               - 'vitest.config.ts'
             winget:
               - '.github/workflows/winget-reusable.yml'
@@ -181,8 +182,12 @@ jobs:
     uses: ./.github/workflows/lint-reusable.yml
 
   tests:
+    # The called workflow narrows these down per job.
     permissions:
+      contents: read
       checks: write # required for action-junit-report annotation
+      id-token: write # tokenless Codecov upload via GitHub OIDC
+      pull-requests: write # post or update the cargo-crap report comment
     needs:
       - changes
       - actionlint
@@ -250,10 +255,10 @@ jobs:
       - name: 🔒 Verify lockfile is fully maximized
         shell: bash
         run: |
-          cargo update --manifest-path src-tauri/Cargo.toml
-          if ! git diff --quiet -- src-tauri/Cargo.lock; then
+          cargo update
+          if ! git diff --quiet -- Cargo.lock; then
             echo "::error::Cargo.lock is not fully maximized. Run Renovate lock maintenance and let release-please refresh this PR (CI re-runs automatically on the update)."
-            git diff --stat -- src-tauri/Cargo.lock
+            git diff --stat -- Cargo.lock
             exit 1
           fi
           echo "Cargo.lock is fully maximized"

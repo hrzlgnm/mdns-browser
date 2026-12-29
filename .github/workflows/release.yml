@@ -58,14 +58,14 @@ jobs:
         # Minimal sync only: bump the workspace package version in the lock.
         # Transitive upgrades belong to Renovate lock maintenance, not releases
         # (bare `cargo update` would maximize everything, bloating release PRs).
-        run: cargo update --workspace --manifest-path src-tauri/Cargo.toml
+        run: cargo update --workspace
 
       - name: 📤 Commit Cargo.lock if changed
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: release-please--branches--main--components--mdns-browser-frontend
-          FILE_PATH: src-tauri/Cargo.lock
+          FILE_PATH: Cargo.lock
         run: |
           if git diff --quiet -- "$FILE_PATH"; then
             echo "Cargo.lock already in sync"

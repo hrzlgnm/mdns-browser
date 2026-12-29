@@ -30,7 +30,7 @@ gh run rerun <run-id> --failed
 2. Open a PR that rewinds the release bookkeeping to the last good
    version: `.release-please-manifest.json`, the stale `CHANGELOG.md`
    section(s), and the version fields in `package.json`,
-   `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock`, and
+   `src-tauri/Cargo.toml`, `Cargo.lock`, and
    `src-tauri/tauri.conf.json`. Release-please regenerates all of these,
    so a plain rollback is enough.
 3. To skip the version number itself (e.g. go from 2.9.5 straight to

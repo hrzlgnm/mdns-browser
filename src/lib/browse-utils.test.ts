@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { describe, expect, it } from 'vitest'
+import type { DaemonStatus, ResolvedService, ScopedAddr } from 'tauri-plugin-mdns-api'
 import {
   compareServices,
   daemonAllowsBrowsing,
@@ -9,10 +10,14 @@ import {
   dropLocalAndTrailingDot,
   dropTrailingDot,
   getOpenUrls,
+  isValidServiceType,
+  jaroWinkler,
+  matchesQuery,
+  serviceTypeMatches,
   sortTxtRecords,
   sortAddresses,
 } from './browse-utils'
-import type { DaemonStatus, ResolvedService, ScopedAddr } from 'tauri-plugin-mdns-api'
+import type { SortKind } from './browse-utils'
 
 function addr(ip: string, scope_id?: string): ScopedAddr {
   return { addr: ip, interfaces: [], scope_id: scope_id ?? null }
@@ -432,5 +437,133 @@ describe('daemonAllowsBrowsing', () => {
     expect(daemonAllowsBrowsing(runningStatus(true, true), { ipv4: false, ipv6: false })).toBe(
       false,
     )
+  })
+})
+
+describe('compareServices', () => {
+  const a = service({
+    instance_fullname: 'A._http._tcp.local.',
+    hostname: 'a.local.',
+    port: 80,
+    service_type: '_http._tcp.local.',
+    updated_at_micros: '999',
+  })
+  const b = service({
+    instance_fullname: 'B._ipp._tcp.local.',
+    hostname: 'b.local.',
+    port: 631,
+    service_type: '_ipp._tcp.local.',
+    updated_at_micros: '1000',
+  })
+
+  it.each<[SortKind, SortKind]>([
+    ['InstanceAsc', 'InstanceDesc'],
+    ['HostnameAsc', 'HostnameDesc'],
+    ['PortAsc', 'PortDesc'],
+    ['ServiceTypeAsc', 'ServiceTypeDesc'],
+    ['TimestampAsc', 'TimestampDesc'],
+  ])('orders by %s and reverses for %s', (asc, desc) => {
+    expect([b, a].sort((x, y) => compareServices(x, y, asc))).toEqual([a, b])
+    expect([a, b].sort((x, y) => compareServices(x, y, desc))).toEqual([b, a])
+  })
+
+  it('breaks hostname ties by service type', () => {
+    const sameHost = { ...b, hostname: a.hostname }
+    expect(compareServices(a, sameHost, 'HostnameAsc')).toBeLessThan(0)
+    expect(compareServices(a, sameHost, 'HostnameDesc')).toBeGreaterThan(0)
+  })
+})
+
+describe('matchesQuery', () => {
+  const printer = service({
+    instance_fullname: 'Office Printer._ipp._tcp.local.',
+    service_type: '_ipp._tcp.local.',
+    hostname: 'laser.local.',
+    port: 631,
+    addresses: [addr('192.168.0.7')],
+    subtype: '_universal._sub._ipp._tcp.local.',
+    txt: [{ key: 'Color', val: 'T' }],
+  })
+
+  it.each([
+    ['an empty query', ''],
+    ['the instance name, ignoring case', 'OFFICE'],
+    ['the service type', '_ipp'],
+    ['the hostname', 'laser'],
+    ['the port', '631'],
+    ['an address', '192.168.0'],
+    ['the subtype', 'universal'],
+    ['a TXT record', 'color=t'],
+  ])('matches %s', (_, query) => {
+    expect(matchesQuery(printer, query)).toBe(true)
+  })
+
+  it('rejects a query found in no field', () => {
+    expect(matchesQuery(printer, 'scanner')).toBe(false)
+    expect(matchesQuery(service(), 'universal')).toBe(false)
+  })
+
+  it('selects services by liveness', () => {
+    const dead = { ...printer, dead: true }
+    expect(matchesQuery(dead, 'dead')).toBe(true)
+    expect(matchesQuery(printer, 'dead')).toBe(false)
+    expect(matchesQuery(printer, 'alive')).toBe(true)
+    expect(matchesQuery(dead, 'alive')).toBe(false)
+  })
+})
+
+describe('isValidServiceType', () => {
+  it.each(['_http._tcp.local.', '_sleep-proxy._udp.local.', '_printer._sub._http._tcp.local.'])(
+    'accepts %s',
+    (serviceType) => {
+      expect(isValidServiceType(serviceType)).toBe(true)
+    },
+  )
+
+  it.each([
+    ['a missing trailing dot', '_http._tcp.local'],
+    ['too few labels', '_tcp.local.'],
+    ['four labels', '_sub._http._tcp.local.'],
+    ['an unknown protocol', '_http._sctp.local.'],
+    ['another domain', '_http._tcp.example.'],
+    ['no leading underscore', 'http._tcp.local.'],
+    ['a doubled underscore', '__http._tcp.local.'],
+    ['a trailing underscore', '_http_._tcp.local.'],
+    ['an illegal character', '_ht tp._tcp.local.'],
+    ['a doubled hyphen', '_ht--tp._tcp.local.'],
+    ['a leading hyphen', '_-http._tcp.local.'],
+    ['a trailing hyphen', '_http-._tcp.local.'],
+    ['five labels without _sub', '_printer._foo._http._tcp.local.'],
+    ['an invalid subtype', 'printer._sub._http._tcp.local.'],
+  ])('rejects %s', (_, serviceType) => {
+    expect(isValidServiceType(serviceType)).toBe(false)
+  })
+})
+
+describe('jaroWinkler', () => {
+  it.each([
+    ['', '', 1],
+    ['', 'http', 0],
+    ['http', '', 0],
+    ['abc', 'xyz', 0],
+    ['http', 'http', 1],
+    ['martha', 'marhta', 0.9611],
+    ['dixon', 'dicksonx', 0.8133],
+  ])('scores %j against %j as %d', (a, b, score) => {
+    expect(jaroWinkler(a, b)).toBeCloseTo(score, 4)
+  })
+})
+
+describe('serviceTypeMatches', () => {
+  it('tolerates a typo', () => {
+    expect(serviceTypeMatches('_rfbb', '_rfb._tcp.local.')).toBe(true)
+  })
+
+  it('matches scattered characters in order', () => {
+    expect(serviceTypeMatches('gc', '_googlecast._tcp.local.')).toBe(true)
+  })
+
+  it('rejects an unrelated type', () => {
+    expect(serviceTypeMatches('ssh', '_http._tcp.local.')).toBe(false)
   })
 })

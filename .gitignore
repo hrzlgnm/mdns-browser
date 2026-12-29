@@ -3,6 +3,7 @@
 
 /.idea
 /build/
+/target/
 /.svelte-kit/
 /package/
 
@@ -16,3 +17,6 @@
 
 # Frontend unit test reports (consumed by the CI JUnit Report step)
 /test-results/
+
+# Coverage reports (consumed by the CRAP gates and Codecov)
+/coverage/

@@ -388,6 +388,19 @@ mod args_tests {
     }
 
     #[test]
+    fn test_log_level_converts_to_matching_logger_level() {
+        for (level, expected) in [
+            (LevelFilter::Trace, log::LevelFilter::Trace),
+            (LevelFilter::Debug, log::LevelFilter::Debug),
+            (LevelFilter::Info, log::LevelFilter::Info),
+            (LevelFilter::Warn, log::LevelFilter::Warn),
+            (LevelFilter::Error, log::LevelFilter::Error),
+        ] {
+            assert_eq!(log::LevelFilter::from(level), expected);
+        }
+    }
+
+    #[test]
     fn test_args_default_to_info_without_devtools_or_file_logging() {
         let args = Args::try_parse_from(["mdns-browser"]).expect("To parse empty args");
         assert_eq!(args.log_level, LevelFilter::Info);
