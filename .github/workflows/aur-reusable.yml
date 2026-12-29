@@ -46,7 +46,7 @@ jobs:
       - lint-scripts
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/hrzlgnm/tauri-builder-arch-aur:v1@sha256:c0a72948525319f074a485dcec2391a0b35a94cfac838317896e0cc7abf15d23
+      image: ghcr.io/hrzlgnm/tauri-builder-arch-aur:v1@sha256:2901aa1ff269e56d8e6a691c72b208c270155b80a530ae305b981fa54f5b47ad
     strategy:
       fail-fast: false
       matrix:
