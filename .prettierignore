@@ -4,6 +4,7 @@ package/
 node_modules/
 src-tauri/
 target/
+coverage/
 packaging/
 docs/
 static/

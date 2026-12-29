@@ -180,3 +180,80 @@ jobs:
           lcov: coverage/lcov.info
           args: --workspace
           fail-changed: true
+
+  coverage-frontend:
+    runs-on: ubuntu-latest
+    name: 🌐☂️
+    permissions:
+      contents: read
+      id-token: write # tokenless Codecov upload via GitHub OIDC
+    steps:
+      - name: 🔄 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: ⚡ Setup pnpm and cache store
+        uses: ./.github/actions/pnpm-setup
+
+      - name: 📦 Install dependencies
+        uses: hrzlgnm/actions/.github/actions/retry@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
+        with:
+          command: pnpm install --frozen-lockfile
+
+      - name: ☂️ Collect coverage
+        shell: bash
+        run: |
+          pnpm run test --coverage
+
+      - name: 📤 Keep coverage report for the CRAP gate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-frontend
+          path: coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 14
+
+      # Best-effort, by OIDC instead of a token.
+      - name: ☂️ Upload coverage to Codecov
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        continue-on-error: true # also covers failures before the upload, e.g. OIDC token retrieval
+        with:
+          use_oidc: true
+          files: coverage/lcov.info
+          flags: frontend
+          disable_search: true
+          fail_ci_if_error: false
+
+  crap-frontend:
+    runs-on: ubuntu-latest
+    name: 🌐💩
+    needs: coverage-frontend
+    permissions:
+      contents: read
+    steps:
+      - name: 🔄 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: ⚡ Setup pnpm and cache store
+        uses: ./.github/actions/pnpm-setup
+
+      - name: 📦 Install dependencies
+        uses: hrzlgnm/actions/.github/actions/retry@82843fd4d36e0815b0f55d1d7099e375411ecbee # v2.17.0
+        with:
+          command: pnpm install --frozen-lockfile
+
+      - name: 📥 Fetch coverage report
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: coverage-frontend
+          path: coverage
+
+      - name: 💩 Fail on functions above the CRAP threshold
+        shell: bash
+        run: |
+          pnpm run crap

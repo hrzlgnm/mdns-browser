@@ -55,13 +55,17 @@ cargo nextest run --profile ci test_name
 
 CI fails when a function scores above 30 on
 [CRAP](https://github.com/minikin/cargo-crap), i.e. is complex and barely
-tested, among the Rust functions a pull request changes. Fix a violation by
-adding tests or by splitting the function; there is no allowlist.
+tested: Rust functions a pull request changes, and every function in the
+frontend's TypeScript files. Fix a violation by adding tests or by splitting
+the function; there is no allowlist.
 
 ```bash
 # Rust (needs cargo-llvm-cov 0.9.4 and cargo-crap 0.13.0)
 cargo llvm-cov --workspace --locked --lcov --output-path target/lcov.info
 cargo crap --workspace --lcov target/lcov.info --fail-above
+
+# Frontend
+pnpm run test --coverage && pnpm run crap
 ```
 
 ### Format and Lint (individual)
@@ -87,6 +91,8 @@ pnpm run check && \
 cargo clippy --tests -- -D warnings && \
 cargo clippy --release --tests -- -D warnings && \
 cargo nextest run --profile ci && \
+pnpm run test --coverage && \
+pnpm run crap && \
 actionlint .github/workflows/*.yml
 ```
 
