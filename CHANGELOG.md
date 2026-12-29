@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.6](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.5...v2.11.6) (2026-12-29)
+
+
+### Dependencies
+
+* lock file maintenance ([#3245](https://github.com/hrzlgnm/mdns-browser/issues/3245)) ([57587c1](https://github.com/hrzlgnm/mdns-browser/commit/57587c19b1b81ee8f3bd3dfd80cf9c7314e7bdc7))
+* update ghcr.io/hrzlgnm/tauri-builder-arch-aur:v1 docker digest to 2901aa1 ([#3243](https://github.com/hrzlgnm/mdns-browser/issues/3243)) ([8ee3cb4](https://github.com/hrzlgnm/mdns-browser/commit/8ee3cb411af50a12bdfb12842c110ee576f7a414))
+
+
+### Continuous Integration
+
+* add a root cargo workspace, CRAP gates and Codecov uploads ([#3247](https://github.com/hrzlgnm/mdns-browser/issues/3247)) ([671d5cb](https://github.com/hrzlgnm/mdns-browser/commit/671d5cb74389f4f133733768184ebc7f8f075f2a))
+
 ## [2.11.5](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.4...v2.11.5) (2026-12-28)
 
 
