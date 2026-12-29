@@ -12,7 +12,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "svelte-kit sync && vitest run",
-    "crap": "crapts --coverage coverage/lcov.info --fail-above",
+    "crap": "crapts src --coverage coverage/lcov.info --fail-above",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "format": "prettier --write .",
