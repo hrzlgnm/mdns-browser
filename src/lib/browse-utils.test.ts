@@ -556,7 +556,7 @@ describe('jaroWinkler', () => {
 
 describe('serviceTypeMatches', () => {
   it('tolerates a typo', () => {
-    expect(serviceTypeMatches('_htpt', '_http._tcp.local.')).toBe(true)
+    expect(serviceTypeMatches('_rfbb', '_rfb._tcp.local.')).toBe(true)
   })
 
   it('matches scattered characters in order', () => {
