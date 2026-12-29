@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { describe, expect, it } from 'vitest'
+import type { DaemonStatus, ResolvedService, ScopedAddr } from 'tauri-plugin-mdns-api'
 import {
   compareServices,
   daemonAllowsBrowsing,
@@ -17,7 +18,6 @@ import {
   sortAddresses,
 } from './browse-utils'
 import type { SortKind } from './browse-utils'
-import type { DaemonStatus, ResolvedService, ScopedAddr } from 'tauri-plugin-mdns-api'
 
 function addr(ip: string, scope_id?: string): ScopedAddr {
   return { addr: ip, interfaces: [], scope_id: scope_id ?? null }
