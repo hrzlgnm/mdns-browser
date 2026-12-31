@@ -241,7 +241,7 @@ fn utc_log_stamp(ts: jiff::Timestamp) -> String {
 }
 
 /// Formats log lines for one target. Only a target given `colors` emits ANSI
-/// escapes, which are noise anywhere but a terminal.
+/// escapes, which would clutter log files and the devtools console.
 #[cfg(desktop)]
 fn log_formatter(
     colors: Option<ColoredLevelConfig>,
