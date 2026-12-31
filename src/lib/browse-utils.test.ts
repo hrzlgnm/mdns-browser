@@ -31,6 +31,7 @@ function service(overrides: Partial<ResolvedService> = {}): ResolvedService {
     port: 8080,
     addresses: [],
     subtype: null,
+    live_subtypes: [],
     txt: [],
     updated_at_micros: '0',
     dead: false,
