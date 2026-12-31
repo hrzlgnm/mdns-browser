@@ -6,7 +6,11 @@ use clap::builder::TypedValueParser as _;
 #[cfg(desktop)]
 use clap::Parser;
 #[cfg(desktop)]
+use std::fmt::Arguments;
+#[cfg(desktop)]
 use tauri::{AppHandle, Manager};
+#[cfg(desktop)]
+use tauri_plugin_log::fern::{colors::ColoredLevelConfig, FormatCallback};
 #[cfg(all(target_os = "linux", desktop))]
 use webkit2gtk_nvidia_quirk::{
     apply_workaround_with_options_and_webkit_version, ApplyWorkaroundOptions,
@@ -236,6 +240,25 @@ fn utc_log_stamp(ts: jiff::Timestamp) -> String {
         .to_string()
 }
 
+/// Formats log lines for one target. Only a target given `colors` emits ANSI
+/// escapes, which would clutter log files.
+#[cfg(desktop)]
+fn log_formatter(
+    colors: Option<ColoredLevelConfig>,
+) -> impl Fn(FormatCallback, &Arguments, &log::Record) + Send + Sync + 'static {
+    move |out, message, record| {
+        let level = match &colors {
+            Some(colors) => format!("{:<5}", colors.color(record.level())),
+            None => format!("{:<5}", record.level()),
+        };
+        out.finish(format_args!(
+            "{date} {level} {target}: {message}",
+            date = utc_log_stamp(jiff::Timestamp::now()),
+            target = record.target(),
+        ))
+    }
+}
+
 #[cfg(desktop)]
 pub fn run() {
     use tauri_plugin_log::{Target, TargetKind};
@@ -256,28 +279,21 @@ pub fn run() {
     }
 
     let mut log_targets = vec![
-        Target::new(TargetKind::Stdout),
-        Target::new(TargetKind::Webview),
+        Target::new(TargetKind::Stdout).format(log_formatter(Some(ColoredLevelConfig::default()))),
+        Target::new(TargetKind::Webview).format(log_formatter(None)),
     ];
     if args.log_to_file {
-        log_targets.push(Target::new(TargetKind::LogDir { file_name: None }));
+        log_targets
+            .push(Target::new(TargetKind::LogDir { file_name: None }).format(log_formatter(None)));
     }
-    let colors = tauri_plugin_log::fern::colors::ColoredLevelConfig::default();
     tauri::Builder::default()
         .plugin(
             tauri_plugin_log::Builder::default()
                 .targets(log_targets)
                 .level(args.log_level)
-                .format(move |out, message, record| {
-                    let level = format!("{:<5}", colors.color(record.level()));
-                    out.finish(format_args!(
-                        "{date} {level} {target}: {message}",
-                        date = utc_log_stamp(jiff::Timestamp::now()),
-                        level = level,
-                        target = record.target(),
-                        message = message
-                    ))
-                })
+                // The builder's format runs before the per-target ones, so its
+                // default would prefix every line a second time.
+                .clear_format()
                 .build(),
         )
         .plugin(tauri_plugin_opener::init())
@@ -419,8 +435,40 @@ mod args_tests {
 
 #[cfg(desktop)]
 #[cfg(test)]
-mod log_stamp_tests {
-    use super::utc_log_stamp;
+mod log_format_tests {
+    use super::{log_formatter, utc_log_stamp};
+    use std::sync::mpsc;
+    use tauri_plugin_log::fern::{colors::ColoredLevelConfig, Dispatch};
+
+    fn logged_line(colors: Option<ColoredLevelConfig>) -> String {
+        let (sender, receiver) = mpsc::channel::<String>();
+        let (_, logger) = Dispatch::new()
+            .format(log_formatter(colors))
+            .chain(sender)
+            .into_log();
+        logger.log(
+            &log::Record::builder()
+                .level(log::Level::Info)
+                .target("app")
+                .args(format_args!("hello"))
+                .build(),
+        );
+        receiver.recv().expect("a formatted log line")
+    }
+
+    #[test]
+    fn test_log_formatter_without_colors_emits_plain_text() {
+        let line = logged_line(None);
+        assert!(!line.contains('\u{1b}'), "{line:?}");
+        assert!(line.ends_with("Z INFO  app: hello\n"), "{line:?}");
+    }
+
+    #[test]
+    fn test_log_formatter_with_colors_emits_ansi_escapes() {
+        let line = logged_line(Some(ColoredLevelConfig::default()));
+        assert!(line.contains('\u{1b}'), "{line:?}");
+        assert!(line.ends_with(" app: hello\n"), "{line:?}");
+    }
 
     #[test]
     fn test_utc_log_stamp_pins_the_log_line_format() {
