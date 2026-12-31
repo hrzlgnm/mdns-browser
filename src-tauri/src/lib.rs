@@ -259,10 +259,13 @@ fn log_formatter(
     }
 }
 
-/// One log file's cap, and how many older files are kept: eight MiB at most,
-/// enough debug output to cover a reported problem without filling the disk.
+/// The size at which a new log file is started. Together with the older files
+/// that is about eight MiB, enough debug output to cover a reported problem
+/// without filling the disk.
 #[cfg(desktop)]
 const MAX_LOG_FILE_BYTES: u128 = 2 * 1024 * 1024;
+
+/// How many older log files are kept next to the current one.
 #[cfg(desktop)]
 const KEPT_LOG_FILES: usize = 3;
 
