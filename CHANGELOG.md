@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.0](https://github.com/hrzlgnm/mdns-browser/compare/v2.12.0...v2.13.0) (2026-12-31)
+
+
+### Features
+
+* show and filter by all live subtypes of a service ([#3260](https://github.com/hrzlgnm/mdns-browser/issues/3260)) ([94a8022](https://github.com/hrzlgnm/mdns-browser/commit/94a8022d5c44a928bd30dc9443804d4c55d9fa94))
+
+
+### Dependencies
+
+* lock file maintenance ([#3262](https://github.com/hrzlgnm/mdns-browser/issues/3262)) ([f61f806](https://github.com/hrzlgnm/mdns-browser/commit/f61f8066f664b5908f90f69b2091462f9c8b2d2a))
+
+
+### Continuous Integration
+
+* anchor the release title match at its end ([#3261](https://github.com/hrzlgnm/mdns-browser/issues/3261)) ([ba73324](https://github.com/hrzlgnm/mdns-browser/commit/ba7332463201423c97ec3d731d4fd2b7cc962dcd))
+* require the full release title to skip CI ([#3257](https://github.com/hrzlgnm/mdns-browser/issues/3257)) ([68717c6](https://github.com/hrzlgnm/mdns-browser/commit/68717c61c686acb1a88ab825d296204261bfad68))
+
 ## [2.12.0](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.6...v2.12.0) (2026-12-31)
 
 
