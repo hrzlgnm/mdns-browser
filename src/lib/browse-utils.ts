@@ -235,6 +235,17 @@ export function getOpenUrls(service: ResolvedService): string[] {
   return [...urls]
 }
 
+/**
+ * All known subtypes of a service, lowercased, sorted and without duplicates.
+ * The browsed subtype is included because `live_subtypes` omits it once its
+ * record is about to expire, and only `live_subtypes` is lowercased.
+ */
+export function getSubtypes(service: ResolvedService): string[] {
+  const subtypes = new Set(service.live_subtypes.map((subtype) => subtype.toLowerCase()))
+  if (service.subtype) subtypes.add(service.subtype.toLowerCase())
+  return [...subtypes].sort()
+}
+
 export function matchesQuery(service: ResolvedService, rawQuery: string): boolean {
   const query = rawQuery.toLowerCase()
   if (query === '') return true
@@ -243,13 +254,7 @@ export function matchesQuery(service: ResolvedService, rawQuery: string): boolea
   if (service.hostname.toLowerCase().includes(query)) return true
   if (service.port.toString().includes(query)) return true
   if (service.addresses.some((addr) => addrDisplay(addr).includes(query))) return true
-  if (
-    service.subtype !== null &&
-    service.subtype !== undefined &&
-    service.subtype.toLowerCase().includes(query)
-  ) {
-    return true
-  }
+  if (getSubtypes(service).some((subtype) => subtype.includes(query))) return true
   if (service.txt.some((record) => txtDisplay(record).toLowerCase().includes(query))) return true
   if (query === 'dead' && service.dead) return true
   if (query === 'alive' && !service.dead) return true

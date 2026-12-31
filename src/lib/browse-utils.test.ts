@@ -10,6 +10,7 @@ import {
   dropLocalAndTrailingDot,
   dropTrailingDot,
   getOpenUrls,
+  getSubtypes,
   isValidServiceType,
   jaroWinkler,
   matchesQuery,
@@ -475,6 +476,27 @@ describe('compareServices', () => {
   })
 })
 
+describe('getSubtypes', () => {
+  const live = ['_print._sub._ipp._tcp.local.', '_universal._sub._ipp._tcp.local.']
+
+  it('returns nothing for a service without subtypes', () => {
+    expect(getSubtypes(service())).toEqual([])
+  })
+
+  it('returns the live subtypes when no subtype was browsed', () => {
+    expect(getSubtypes(service({ live_subtypes: live }))).toEqual(live)
+  })
+
+  it('returns the browsed subtype when it is not live', () => {
+    expect(getSubtypes(service({ subtype: live[1], live_subtypes: [live[0]] }))).toEqual(live)
+  })
+
+  it('lists a browsed subtype once when it differs only in case', () => {
+    const subtype = '_Universal._sub._ipp._tcp.local.'
+    expect(getSubtypes(service({ subtype, live_subtypes: live }))).toEqual(live)
+  })
+})
+
 describe('matchesQuery', () => {
   const printer = service({
     instance_fullname: 'Office Printer._ipp._tcp.local.',
@@ -482,7 +504,8 @@ describe('matchesQuery', () => {
     hostname: 'laser.local.',
     port: 631,
     addresses: [addr('192.168.0.7')],
-    subtype: '_universal._sub._ipp._tcp.local.',
+    subtype: '_Scan._sub._ipp._tcp.local.',
+    live_subtypes: ['_print._sub._ipp._tcp.local.', '_universal._sub._ipp._tcp.local.'],
     txt: [{ key: 'Color', val: 'T' }],
   })
 
@@ -493,7 +516,8 @@ describe('matchesQuery', () => {
     ['the hostname', 'laser'],
     ['the port', '631'],
     ['an address', '192.168.0'],
-    ['the subtype', 'universal'],
+    ['the browsed subtype', 'scan'],
+    ['any live subtype', 'universal'],
     ['a TXT record', 'color=t'],
   ])('matches %s', (_, query) => {
     expect(matchesQuery(printer, query)).toBe(true)

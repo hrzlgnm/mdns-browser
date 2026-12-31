@@ -15,6 +15,7 @@
     dropTrailingDot,
     getInstanceName,
     getOpenUrls,
+    getSubtypes,
     sortAddresses,
     sortTxtRecords,
     toLocalTimestamp,
@@ -56,7 +57,7 @@
   const addrs = $derived(sortedAddresses.map((addr) => addrDisplay(addr)))
   const addrsForCopy = $derived(sortedAddresses.map((addr) => addrIpString(addr)))
   const txts = $derived(sortTxtRecords(service.txt).map((record) => txtDisplay(record)))
-  const subtype = $derived(service.subtype === null ? [] : [service.subtype])
+  const subtypes = $derived(getSubtypes(service))
   const hostnameDisplay = $derived(dropTrailingDot(service.hostname))
   const serviceTypeDisplay = $derived(dropLocalAndTrailingDot(service.service_type))
   const firstAddress = $derived(addrs[0] ?? '')
@@ -246,7 +247,7 @@
         </button>
       </div>
       <div class="resolved-service-details-dialog-scrollarea">
-        <ValuesTable values={subtype} title="Subtype" />
+        <ValuesTable values={subtypes} title="Subtypes" />
         <ValuesTable values={addrs} title="IPs" copyValues={addrsForCopy} />
         <ValuesTable values={txts} title="TXT" />
       </div>
