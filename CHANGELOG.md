@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.0](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.6...v2.12.0) (2026-12-31)
+
+
+### Features
+
+* rotate log files at 2 MiB and keep three older ones ([#3255](https://github.com/hrzlgnm/mdns-browser/issues/3255)) ([5ffb02a](https://github.com/hrzlgnm/mdns-browser/commit/5ffb02a939cf1ab60f97227754839351808bd973))
+
+
+### Bug Fixes
+
+* emit log colors only on stdout ([#3254](https://github.com/hrzlgnm/mdns-browser/issues/3254)) ([e973304](https://github.com/hrzlgnm/mdns-browser/commit/e973304926ce23658d2bf13b7aed1117d8ae9030))
+
+
+### Dependencies
+
+* lock file maintenance ([#3252](https://github.com/hrzlgnm/mdns-browser/issues/3252)) ([5206850](https://github.com/hrzlgnm/mdns-browser/commit/52068503af981470f398caab9d3d66b69e3dd32a))
+* lock file maintenance ([#3256](https://github.com/hrzlgnm/mdns-browser/issues/3256)) ([427e973](https://github.com/hrzlgnm/mdns-browser/commit/427e9730c98e57b598578b33c737de51ee96465a))
+* update dependency cargo-nextest to v0.9.155 ([#3249](https://github.com/hrzlgnm/mdns-browser/issues/3249)) ([46f8ea3](https://github.com/hrzlgnm/mdns-browser/commit/46f8ea32256640c259b8e88bab93ee4a93591347))
+* update taiki-e/install-action action to v2.91.13 ([#3248](https://github.com/hrzlgnm/mdns-browser/issues/3248)) ([b5c5323](https://github.com/hrzlgnm/mdns-browser/commit/b5c532366934671c5df4da829551e6ebd6959537))
+* update taiki-e/install-action action to v2.91.14 ([#3253](https://github.com/hrzlgnm/mdns-browser/issues/3253)) ([b336f93](https://github.com/hrzlgnm/mdns-browser/commit/b336f93c0fec031038da4225632add79429140ac))
+
 ## [2.11.6](https://github.com/hrzlgnm/mdns-browser/compare/v2.11.5...v2.11.6) (2026-12-29)
 
 
