@@ -48,10 +48,13 @@ jobs:
           if [ "$EVENT_NAME" = "push" ]; then
             # The tag does not exist yet when CI starts: release-please
             # creates it after this same push, so fall back to matching
-            # the release-please commit message.
-            if git tag --points-at HEAD | grep -q '^v'; then
+            # the release-please commit subject, version included so that
+            # an ordinary "chore: release ..." commit still runs CI.
+            tags="$(git tag --points-at HEAD)"
+            subject="$(git log -1 --pretty=%s)"
+            if grep -q '^v' <<< "$tags"; then
               is_release=true
-            elif git log -1 --pretty=%B | grep -qE '^chore(\(main\))?: release '; then
+            elif grep -qE '^chore\(main\): release [0-9]+\.[0-9]+\.[0-9]+' <<< "$subject"; then
               is_release=true
             fi
           fi
