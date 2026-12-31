@@ -259,9 +259,19 @@ fn log_formatter(
     }
 }
 
+/// The size at which a new log file is started. Together with the older files
+/// that is about eight MiB, enough debug output to cover a reported problem
+/// without filling the disk.
+#[cfg(desktop)]
+const MAX_LOG_FILE_BYTES: u128 = 2 * 1024 * 1024;
+
+/// How many older log files are kept next to the current one.
+#[cfg(desktop)]
+const KEPT_LOG_FILES: usize = 3;
+
 #[cfg(desktop)]
 pub fn run() {
-    use tauri_plugin_log::{Target, TargetKind};
+    use tauri_plugin_log::{RotationStrategy, Target, TargetKind};
     let args = Args::parse();
 
     #[cfg(target_os = "linux")]
@@ -289,6 +299,8 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(
             tauri_plugin_log::Builder::default()
+                .max_file_size(MAX_LOG_FILE_BYTES)
+                .rotation_strategy(RotationStrategy::KeepSome(KEPT_LOG_FILES))
                 .targets(log_targets)
                 .level(args.log_level)
                 // The builder's format runs before the per-target ones, so its

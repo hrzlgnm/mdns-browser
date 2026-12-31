@@ -92,6 +92,8 @@ If enabled, a log file will be created in a platform-specific location:
 
 The log file will be named `mdns-browser.log` and will contain log messages with a log-level having at least a level specified by the `log-level` option.
 
+When the log file reaches 2 MiB, it is renamed to include the date and a new one is started. The three most recent older files are kept.
+
 ### enable-devtools
 
 If enabled, the devtools will be open at startup
