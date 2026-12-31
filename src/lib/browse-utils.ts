@@ -236,13 +236,13 @@ export function getOpenUrls(service: ResolvedService): string[] {
 }
 
 /**
- * All known subtypes of a service, lowercased, sorted and without duplicates.
- * The browsed subtype is included because `live_subtypes` omits it once its
- * record is about to expire, and only `live_subtypes` is lowercased.
+ * All known subtypes of a service, sorted and without duplicates. `subtype` is
+ * only set when that subtype was browsed, and is then normally also part of
+ * `live_subtypes`.
  */
 export function getSubtypes(service: ResolvedService): string[] {
-  const subtypes = new Set(service.live_subtypes.map((subtype) => subtype.toLowerCase()))
-  if (service.subtype) subtypes.add(service.subtype.toLowerCase())
+  const subtypes = new Set(service.live_subtypes)
+  if (service.subtype) subtypes.add(service.subtype)
   return [...subtypes].sort()
 }
 
