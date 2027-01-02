@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.1](https://github.com/hrzlgnm/mdns-browser/compare/v2.13.0...v2.13.1) (2027-01-02)
+
+
+### Dependencies
+
+* update dependency svelte to v5.63.1 ([#3268](https://github.com/hrzlgnm/mdns-browser/issues/3268)) ([de2fb1d](https://github.com/hrzlgnm/mdns-browser/commit/de2fb1da79dda8e259d5c27abcdbd0f6b7b8e4b9))
+* update dependency typescript-eslint to v8.78.0 ([#3264](https://github.com/hrzlgnm/mdns-browser/issues/3264)) ([30ff278](https://github.com/hrzlgnm/mdns-browser/commit/30ff278be4c5e5b111b8c3a3207264a7221eb047))
+* update dependency typescript-eslint to v8.79.0 ([#3266](https://github.com/hrzlgnm/mdns-browser/issues/3266)) ([22ec556](https://github.com/hrzlgnm/mdns-browser/commit/22ec556d501891c74fa8809427c3c9022bcbab82))
+* update rust crate jiff to v1.2.0 ([#3267](https://github.com/hrzlgnm/mdns-browser/issues/3267)) ([157a66f](https://github.com/hrzlgnm/mdns-browser/commit/157a66f1cad2f3ed60e03e27e3ee258f432fa0b1))
+* update taiki-e/install-action action to v2.91.15 ([#3263](https://github.com/hrzlgnm/mdns-browser/issues/3263)) ([ae8dde4](https://github.com/hrzlgnm/mdns-browser/commit/ae8dde488be828bc56888056c90cbec05a5e103e))
+* update taiki-e/install-action action to v2.91.16 ([#3269](https://github.com/hrzlgnm/mdns-browser/issues/3269)) ([01f3409](https://github.com/hrzlgnm/mdns-browser/commit/01f340992a43f54c6344c26fd0b743cc84dc8671))
+
 ## [2.13.0](https://github.com/hrzlgnm/mdns-browser/compare/v2.12.0...v2.13.0) (2026-12-31)
 
 
